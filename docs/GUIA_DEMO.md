@@ -22,11 +22,11 @@ Abra `http://127.0.0.1:8000/` y entre en la Mesa de inspección.
 
 ## Demostración histórica comprobada anteriormente
 
-Seleccione «Histórica · calendario SGCC», cargue `etapa5/evidencias/success.csv` e indique K=2. Es un lote sintético: se esperan Z001 y Z002, y una fila sin lecturas excluida. Muestre las curvas y descargue la lista. Es una prueba de funcionamiento, no una inspección real.
+Seleccione «Histórica · calendario SGCC», cargue `ejemplos/demo_historica.csv` e indique K=2. Es un lote sintético: se esperan Z001 y Z002, y una fila sin lecturas excluida. Muestre las curvas y descargue la lista. Es una prueba de funcionamiento, no una inspección real.
 
 ## Demostración de 90 días: experimental
 
-Seleccione «Demo experimental SGCC · 90 días fijos», cargue `etapa8/demo_90d_privada/lote_sgcc_90d.csv` en el equipo local, use K=3 y declare la fuente SGCC train y la zona `Asia/Shanghai`. La zona es una declaración de demostración no verificada en la fuente. El archivo contiene lecturas reales de entrenamiento, con alias y sin FLAG: es privado y no debe publicarse. La ventana es fija del 03/10/2015 al 31/12/2015; se exige 90 % de lecturas en cada mitad y ambos extremos.
+Seleccione «Demo experimental SGCC · 90 días fijos», cargue `ejemplos/demo_sintetica_90d.csv` en el equipo local, use K=2 y declare la fuente SGCC train y la zona `Asia/Shanghai`. La zona es una declaración de demostración no verificada en la fuente. El archivo es sintético y sirve para comprobar el funcionamiento. La ventana es fija del 03/10/2015 al 31/12/2015; se exige 90 % de lecturas en cada mitad y ambos extremos.
 
 La ruta de 90 días ha superado pruebas de función con el lote, una prueba controlada del panel y una petición HTTP real: ocho suministros recibidos y válidos, tres resultados para K=3 y 90 valores en la primera curva. Sigue pendiente comprobar en navegador el recorrido visual de esta ruta en el equipo de exposición; si falla, utilice la demo histórica descrita arriba.
 
@@ -47,7 +47,7 @@ Los escenarios económicos son simulaciones, no ahorros demostrados. Home B se p
 ## Material de presentación
 
 - Writeup: `docs/WRITEUP_3_PAGINAS.md`; verificar paginación, plantilla y enlaces en el formato de entrega.
-- Resultados de ventana corta: `etapa8/INFORME_PASO_5_VENTANAS.md` y `etapa8/NOTA_TRAZABILIDAD_EXPERIMENTO_VENTANAS_V1.md`.
-- Guion: `etapa7/GUION_PRESENTACION.md`.
-- Presentación editable: consultar el enlace en `etapa7/PRESENTACION.md` y comprobar acceso de terceros.
+- Resultados de ventana corta: `evidencias/etapa8/INFORME_PASO_5_VENTANAS.md` y `evidencias/etapa8/NOTA_TRAZABILIDAD_EXPERIMENTO_VENTANAS_V1.md`.
+- Guion: `evidencias/etapa7/GUION_PRESENTACION.md`.
+- Presentación editable: consultar el enlace en `evidencias/etapa7/PRESENTACION.md` y comprobar acceso de terceros.
 - Antes de entregar: confirmar URL GitHub/Kaggle y accesos, plantilla y hora oficiales; no publicar datos SGCC, particiones, curvas privadas o identificadores sin revisar sus permisos.

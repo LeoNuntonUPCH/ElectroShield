@@ -43,4 +43,4 @@ Los totales y ejemplos de error procederían del validador. Presentar el resumen
 
 ### Base revisada
 
-[Mesa actual](../index.html) · [Lógica del panel](../panel_api.js) · [Diagnóstico de ventanas cortas](DIAGNOSTICO_MODELO_CORTO_FUENTES.md) · [Objetivo y evaluación](OBJETIVO_Y_EVALUACION_PROPUESTA.md) · [Auditoría de elegibilidad de Elvis](auditoria_ventanas/INFORME.md)
+[Mesa actual](../../index.html) · [Lógica del panel](../../panel_api.js) · [Diagnóstico de ventanas cortas](DIAGNOSTICO_MODELO_CORTO_FUENTES.md) · [Objetivo y evaluación](OBJETIVO_Y_EVALUACION_PROPUESTA.md) · [Auditoría de elegibilidad de Elvis](auditoria_ventanas/INFORME.md)

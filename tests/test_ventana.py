@@ -41,7 +41,7 @@ class Ventana(unittest.TestCase):
         self.assertEqual(self.post(self.days, values, legacy=True).status_code, 422)
 
     def test_sgcc_guardado(self):
-        folder = ROOT / "etapa5/evidencias"
+        folder = ROOT / "evidencias/etapa5/evidencias"
         response = self.client.post("/priorizaciones", data={"k":"2"},
                                     files={"archivo":("fixture.csv",(folder / "success.csv").read_bytes())})
         with (folder / "download_priorizacion_api.csv").open() as f:

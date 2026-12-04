@@ -18,7 +18,7 @@ Los casos positivos estimados son los positivos etiquetados entre los primeros 1
 | Base | 75 % | 2 | 180 días | 360 | 0,78 | 120 |
 | Optimista | 100 % | 3 | 180 días | 540 | 0,78 | 90 |
 
-El [simulador del proyecto](../index.html) aporta el horizonte de 180 días y los valores ilustrativos de S/ 0,78 por kWh y S/ 120 por visita. Se fija el mismo precio en los tres escenarios para comparar cambios de recuperación y logística. Los extremos del costo son ±25 % respecto del base. Los niveles 1–3 kWh diarios y 50–100 % de conversión son hipótesis de sensibilidad elegidas para esta simulación. La energía por caso ya incluye los 180 días y se cuenta una vez. Tarifa, costos, energía y conversión requieren contraste con información local antes de aplicarse a Perú.
+El [simulador del proyecto](../../index.html) aporta el horizonte de 180 días y los valores ilustrativos de S/ 0,78 por kWh y S/ 120 por visita. Se fija el mismo precio en los tres escenarios para comparar cambios de recuperación y logística. Los extremos del costo son ±25 % respecto del base. Los niveles 1–3 kWh diarios y 50–100 % de conversión son hipótesis de sensibilidad elegidas para esta simulación. La energía por caso ya incluye los 180 días y se cuenta una vez. Tarifa, costos, energía y conversión requieren contraste con información local antes de aplicarse a Perú.
 
 ## Comparación del beneficio neto
 

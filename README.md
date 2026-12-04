@@ -1,12 +1,38 @@
-# ElectroShield · paquete de demostración local
+# ElectroShield
 
-Incluye API, web, los modelos del equipo, Writeup y lotes sintéticos. No incluye los datos originales SGCC, particiones ni la muestra privada de Londres. Los archivos joblib deben cargarse solo si se confía en el origen del paquete.
+Prototipo académico de machine learning que ayuda a priorizar suministros eléctricos para revisión cuando existe un cupo limitado de inspecciones. LightGBM ordena el lote según características de consumo. Una puntuación es una señal de revisión y **no confirma hurto**.
 
-Con Python 3.12 instale requirements-api.txt, ejecute `python -m uvicorn api:create_app --factory --host 127.0.0.1 --port 8000` y abra http://127.0.0.1:8000/. Para la ruta histórica seleccione `etapa5/evidencias/success.csv` y K=2. Para la demo sintética de 90 días use `demo_sintetica_90d.csv`, fechas 2015-10-03 a 2015-12-31, corte 2015-12-31, unidad kWh/día, zona UTC y fuente fixture sintético.
+## Empezar
 
-La ruta histórica y la ruta SGCC 90d fueron comprobadas por HTTP en el equipo original. La exploración externa se comprobó por HTTP y navegador con una muestra privada LCL no incluida; el usuario debe aportar sus datos preparados y respetar sus permisos. Repetir la demo en el equipo de exposición.
+Con Python 3.12, desde la raíz del repositorio:
 
-Los enlaces locales directos del Writeup se incluyen en el ZIP; los informes complementarios pueden enlazar datos privados no incluidos. Este paquete no acredita una publicación, acceso externo, plantilla oficial ni paginación. La puntuación no confirma hurto; el rendimiento externo no está validado y el impacto económico es simulado. Consulte ENTREGA_RAPIDA.md.
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-api.txt
+.\.venv\Scripts\python.exe -m uvicorn api:create_app --factory --host 127.0.0.1 --port 8000
+```
 
+Abre `http://127.0.0.1:8000/`. En la Mesa de inspección elige «Histórica · calendario SGCC», carga [ejemplos/demo_historica.csv](ejemplos/demo_historica.csv) y escribe **2** en el cupo. Es una muestra sintética; el resultado esperado es Z001 seguido de Z002, con una serie vacía excluida. Consulta la [guía de usuario](docs/GUIA_USUARIO.md) para otros modos.
 
-Documentación: [Writeup paginado](docs/WRITEUP_ELECTROSHIELD_PAGINADO.pdf) · [Writeup editable](docs/WRITEUP_3_PAGINAS.md) · [Guía de demostración](ENTREGA_RAPIDA.md) · [Presentación](etapa7/PRESENTACION.md).
+## Código y carpetas
+
+| Ubicación | Contenido |
+|---|---|
+| `api.py` | API, validación de archivos y ranking. |
+| `modelado.py` y `train_model.py` | Modelo, puntuación y características. |
+| `index.html`, `panel_api.js` y `demostraciones.html` | Interfaz principal y heurística local separada. |
+| [`docs/`](docs/) | Guías breves, resultados y Writeup. |
+| [`ejemplos/`](ejemplos/) | Archivos sintéticos para probar la aplicación. |
+| [`tests/`](tests/) | Pruebas de API e interfaz. |
+| [`evidencias/`](evidencias/) | Modelos guardados y documentación histórica por fase. |
+
+## Documentación
+
+- [Guía de usuario](docs/GUIA_USUARIO.md): carga, cupo, curvas y descarga.
+- [Modelo y datos](docs/MODELO_Y_DATOS.md): características, fuentes y límites.
+- [Resultados e impacto](docs/RESULTADOS.md): evaluación y escenarios simulados.
+- [Writeup de tres páginas](docs/WRITEUP_ELECTROSHIELD_PAGINADO.pdf) y [versión editable](docs/WRITEUP_3_PAGINAS.md).
+- [Guía de demostración](docs/GUIA_DEMO.md) y [alcance de datos públicos](docs/ALCANCE_DATOS_PUBLICOS.md).
+- [Índice de evidencias](evidencias/README.md): informes y pruebas de respaldo.
+
+El modelo fue entrenado con SGCC. Su rendimiento en otras poblaciones no está validado. La muestra exploratoria de Low Carbon London no está incluida, y la ejecución con otra fuente no demuestra precisión. Los modelos `.joblib` deben cargarse únicamente si se confía en su origen.

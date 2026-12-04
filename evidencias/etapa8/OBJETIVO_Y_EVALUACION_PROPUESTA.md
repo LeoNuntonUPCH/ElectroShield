@@ -1,6 +1,6 @@
 # ElectroShield · propuesta de objetivo y evaluación
 
-Documento de trabajo para la siguiente etapa. Las decisiones sobre etiquetas, población y evaluación son propuestas pendientes de acuerdo; no se ha entrenado un modelo nuevo ni se atribuye aprobación individual. Se basa en el plan del proyecto (no incluido en esta copia pública), el [Writeup](../docs/WRITEUP_3_PAGINAS.md), el [informe de fase 8](INFORME_FASE8.md), el [plan de ventanas cortas](PLAN_MODELO_VENTANA_CORTA.md) y la [preparación LCL](INFORME_PREPARACION_EXTERNA.md).
+Documento de trabajo para la siguiente etapa. Las decisiones sobre etiquetas, población y evaluación son propuestas pendientes de acuerdo; no se ha entrenado un modelo nuevo ni se atribuye aprobación individual. Se basa en el plan del proyecto (no incluido en esta copia pública), el [Writeup](../../docs/WRITEUP_3_PAGINAS.md), el [informe de fase 8](INFORME_FASE8.md), el [plan de ventanas cortas](PLAN_MODELO_VENTANA_CORTA.md) y la [preparación LCL](INFORME_PREPARACION_EXTERNA.md).
 
 ## Usuario, decisión y objetivo propuesto
 
@@ -18,12 +18,12 @@ Un suministro no inspeccionado tiene resultado **desconocido**: no se sabe si un
 
 | Tema | Evidencia y resultado | Qué demuestra | Pendiente / límite |
 |---|---|---|---|
-| SGCC: selección | [corridas.json](../etapa3/corridas.json), [Writeup](../docs/WRITEUP_3_PAGINAS.md) | LightGBM sin anomalía se seleccionó por AP 0,3263 en validation; ROC-AUC 0,7882. | Etiquetas históricas, no inspecciones propias; procedimiento y fiabilidad individual requieren comprobación. |
+| SGCC: selección | [corridas.json](../etapa3/corridas.json), [Writeup](../../docs/WRITEUP_3_PAGINAS.md) | LightGBM sin anomalía se seleccionó por AP 0,3263 en validation; ROC-AUC 0,7882. | Etiquetas históricas, no inspecciones propias; procedimiento y fiabilidad individual requieren comprobación. |
 | SGCC: ranking | [métricas de etapa 4](../etapa4/resultados/metricas.csv), [protocolo](../etapa4/README.md) | En test con K supuesto de 100, 65/100 tenían `FLAG=1` para LightGBM y 2/100 para caída. | Test tuvo una consulta previa; los empates afectan el corte de la regla. No demuestra desempeño local. |
 | Home B | [informe de fase 8](INFORME_FASE8.md), auditoría provisional (no incluido en esta copia pública) | La captura aportada por el usuario muestra una respuesta para una vivienda en la ruta histórica; la conversión contiene estimaciones diarias provisionales. | Un puesto entre uno no compara viviendas. Convención de potencia, zona y agregación pendientes; sin etiqueta de hurto verificable no puede calcularse precisión. |
 | Low Carbon London | [preparación externa](INFORME_PREPARACION_EXTERNA.md), [revisión temporal](REVISION_MARCAS_LCL.md), [README](README.md) | Se preparó una semana de dos hogares y se cotejó un día con otra copia; la semana fue rechazada por ventana insuficiente según el ensayo reportado. | Convención para toda la copia y cobertura fuera del prefijo pendientes; no hay etiqueta de hurto para esta prueba ni precisión calculable. |
 | Simulación económica | [resultados y supuestos](../etapa6/README.md), [tabla](../etapa6/resultados.csv) | Escenarios ilustrativos a 180 días con K=100, no cobros observados. | Tarifas, fracción recuperable y costos requieren validación local; no son ahorros reales. |
-| API e interfaz | [informe de integración](../etapa5/INFORME_INTEGRACION.md), [README fase 8](README.md), [pruebas del panel](../tests/test_panel_api.cjs) | Hay validaciones, ranking, curva y exportación; las pruebas reportadas incluyen casos sintéticos y respuestas controladas. | Aceptar un archivo o mostrar una puntuación no demuestra exactitud, explicación causal ni utilidad operacional. |
+| API e interfaz | [informe de integración](../etapa5/INFORME_INTEGRACION.md), [README fase 8](README.md), [pruebas del panel](../../tests/test_panel_api.cjs) | Hay validaciones, ranking, curva y exportación; las pruebas reportadas incluyen casos sintéticos y respuestas controladas. | Aceptar un archivo o mostrar una puntuación no demuestra exactitud, explicación causal ni utilidad operacional. |
 
 ## Evaluación en otra población: propuesta
 
@@ -38,10 +38,10 @@ Un suministro no inspeccionado tiene resultado **desconocido**: no se sabe si un
 
 | Afirmación o interacción | Evidencia actual | Estado |
 |---|---|---|
-| El analista recibe una lista, una puntuación, una curva y una exportación. | [panel_api.js](../panel_api.js), [test_panel_api.cjs](../tests/test_panel_api.cjs), [informe de integración](../etapa5/INFORME_INTEGRACION.md). | Implementación y pruebas técnicas reportadas; las pruebas de panel usan respuestas controladas. |
+| El analista recibe una lista, una puntuación, una curva y una exportación. | [panel_api.js](../../panel_api.js), [test_panel_api.cjs](../../tests/test_panel_api.cjs), [informe de integración](../etapa5/INFORME_INTEGRACION.md). | Implementación y pruebas técnicas reportadas; las pruebas de panel usan respuestas controladas. |
 | La puntuación explica por qué se priorizó un suministro y qué acción concreta tomar. | El panel muestra puntuación, curva y cobertura; no se identifica una explicación causal por suministro en las pruebas revisadas. | **Pendiente:** diseñar y validar mensajes de orientación y explicaciones con usuarios; no atribuir una causa a los cambios observados. |
-| El modo experimental deja clara su procedencia y sus límites. | [panel_api.js](../panel_api.js) incluye contrato, fuente declarada y advertencia sobre rendimiento externo; pruebas controladas verifican la exportación. | Verificación de comprensión humana y lote real conforme pendientes. |
-| Procesar un archivo grande por bloques ya funciona de extremo a extremo. | [api.py](../api.py) lee la carga completa; la lectura secuencial de LCL es un preparador separado. | **No demostrado.** Medir capacidad y diseñar procesamiento por bloques antes de prometerlo. |
+| El modo experimental deja clara su procedencia y sus límites. | [panel_api.js](../../panel_api.js) incluye contrato, fuente declarada y advertencia sobre rendimiento externo; pruebas controladas verifican la exportación. | Verificación de comprensión humana y lote real conforme pendientes. |
+| Procesar un archivo grande por bloques ya funciona de extremo a extremo. | [api.py](../../api.py) lee la carga completa; la lectura secuencial de LCL es un preparador separado. | **No demostrado.** Medir capacidad y diseñar procesamiento por bloques antes de prometerlo. |
 | Una alerta confirma hurto o el número mostrado es una probabilidad válida de hurto local. | No hay calibración ni validación externa documentada para esa interpretación. | **No sustentado.** Presentar la cifra como prioridad, con decisión humana. |
 
 ## Guion de presentación · aproximadamente 2–3 minutos
