@@ -4,12 +4,12 @@ Esta carpeta reúne los materiales detallados que respaldan el proyecto. Para un
 
 | Carpeta | Contenido |
 |---|---|
-| `data_analysis/` | Perfil y procedencia de los datos. |
-| `etapa3/` | Comparación de modelos y artefacto histórico utilizado por la API. |
-| `etapa4/` | Protocolo y métricas de ranking. |
-| `etapa5/` | Integración, pruebas y archivo sintético histórico de referencia. |
-| `etapa6/` | Escenarios de impacto y arquitectura. |
-| `etapa7/` | Material y revisiones de demostración y entrega. |
-| `etapa8/` | Ventanas cortas, datos externos, trazabilidad y modelo experimental. |
+| `datos_y_procedencia/` | Perfil y procedencia de los datos. |
+| `modelo_historico/` | Comparación de modelos y artefacto histórico utilizado por la API. |
+| `evaluacion_ranking/` | Protocolo y métricas de ranking. |
+| `integracion_y_pruebas/` | Integración, pruebas y archivo sintético histórico de referencia. |
+| `impacto_y_arquitectura/` | Escenarios de impacto y arquitectura. |
+| `entrega_y_revision/` | Material y revisiones de demostración y entrega. |
+| `ventanas_y_fuentes_externas/` | Ventanas cortas, datos externos, trazabilidad y modelo experimental. |
 
-Los nombres de fases se conservan aquí para preservar la trazabilidad, pero ya no ocupan la raíz del repositorio. Algunos informes describen rutas y comandos históricos anteriores a esta reorganización; para ejecutar la aplicación usa las [instrucciones vigentes](../README.md#empezar). Los datos y resultados individuales reservados no se incluyen.
+Las carpetas se organizan por tema. Equivalencias históricas: data_analysis → datos_y_procedencia; etapa3 → modelo_historico; etapa4 → evaluacion_ranking; etapa5 → integracion_y_pruebas; etapa6 → impacto_y_arquitectura; etapa7 → entrega_y_revision; etapa8 → ventanas_y_fuentes_externas. Algunos informes describen rutas y comandos históricos anteriores a esta reorganización; para ejecutar la aplicación usa las [instrucciones vigentes](../README.md#empezar). Los datos y resultados individuales reservados no se incluyen.

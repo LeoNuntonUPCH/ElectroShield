@@ -14,7 +14,7 @@ from sklearn.metrics import average_precision_score, roc_auc_score
 from sklearn.model_selection import train_test_split
 from train_model import DATA, PARTITIONS, ROOT, exclude_empty_series, extract_features, load_data
 
-OUT = ROOT / "evidencias" / "etapa3"
+OUT = ROOT / "evidencias" / "modelo_historico"
 SEED = 42
 FAMILIES = ["caida", "isolation", "lightgbm", "hibrido"]
 

@@ -11,7 +11,7 @@ ElectroShield es un prototipo académico que ordena suministros para revisión h
 - `docs/`: guías, resultados y Writeup; `ejemplos/`: CSV sintéticos.
 - `evidencias/`: modelos guardados e informes por fase; `tests/`: pruebas.
 
-Los artefactos de `evidencias/etapa3/` y `evidencias/etapa8/` son necesarios para la API. No moverlos ni sobrescribirlos sin actualizar rutas, documentación y pruebas. Conservar la trazabilidad de resultados anteriores.
+Los artefactos de `evidencias/modelo_historico/` y `evidencias/ventanas_y_fuentes_externas/` son necesarios para la API. No moverlos ni sobrescribirlos sin actualizar rutas, documentación y pruebas. Conservar la trazabilidad de resultados anteriores.
 
 ## Datos y metodología
 

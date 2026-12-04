@@ -4,11 +4,11 @@ Actualización documental del 3 de diciembre de 2026 realizada por Codex a solic
 
 | Aporte | Evidencia | Registro |
 |---|---|---|
-| Inventario y perfil | `data_analysis/INFORME_DATOS.md` | Elvis reportó perfil y particiones; Hector reportó revisión. |
-| Comparación de modelos | `etapa3/corridas.json`, `etapa3/REVISION_ETAPA3.md` | Ejecución asistida por Codex reportada por Elvis; LightGBM se seleccionó mediante validación. |
-| Reproducción de Isolation Forest | `etapa3/reproduccion_leo/FICHA.md`, `resultado.json` | Ejecutada por Codex a solicitud de Leo. Interpretación y revisor humano no constaban en el registro revisado. |
-| Reproducción de regla de caída | `etapa3/reproduccion_yhonaiker/resultado.json` | Ejecutada por Codex para la tarea de Yhonaiker. Interpretación y revisor humano no constaban en el registro revisado. |
-| Ranking, empates e integración | `etapa3/precision_at_k.py`, `etapa4/resultados/metricas.csv`, `etapa5/INFORME_INTEGRACION.md` | Hector reportó comprobaciones técnicas; modelo concreto de IA y aprobación humana no constaban en la evidencia examinada. |
+| Inventario y perfil | `datos_y_procedencia/INFORME_DATOS.md` | Elvis reportó perfil y particiones; Hector reportó revisión. |
+| Comparación de modelos | `modelo_historico/corridas.json`, `modelo_historico/REVISION_ETAPA3.md` | Ejecución asistida por Codex reportada por Elvis; LightGBM se seleccionó mediante validación. |
+| Reproducción de Isolation Forest | `modelo_historico/reproduccion_leo/FICHA.md`, `resultado.json` | Ejecutada por Codex a solicitud de Leo. Interpretación y revisor humano no constaban en el registro revisado. |
+| Reproducción de regla de caída | `modelo_historico/reproduccion_yhonaiker/resultado.json` | Ejecutada por Codex para la tarea de Yhonaiker. Interpretación y revisor humano no constaban en el registro revisado. |
+| Ranking, empates e integración | `modelo_historico/precision_at_k.py`, `evaluacion_ranking/resultados/metricas.csv`, `integracion_y_pruebas/INFORME_INTEGRACION.md` | Hector reportó comprobaciones técnicas; modelo concreto de IA y aprobación humana no constaban en la evidencia examinada. |
 | Panel y Writeup | `docs/PANEL_API.md`, `docs/WRITEUP_3_PAGINAS.md` | Leo reportó la interfaz y Yhonaiker reportó documentación. |
 
 El usuario solicitó una interpretación grupal asistida: en validación LightGBM sin anomalía obtuvo mayor AP que las demás variantes; agregar la puntuación de Isolation Forest no la mejoró. Es una interpretación redactada con IA, no una aprobación individual atribuida a cada integrante.

@@ -8,7 +8,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data" / "sgcc_original.csv"
-PARTITIONS = ROOT / "evidencias" / "data_analysis" / "particiones.csv"
+PARTITIONS = ROOT / "evidencias" / "datos_y_procedencia" / "particiones.csv"
 GROUPS = {"train", "validation", "test"}
 
 

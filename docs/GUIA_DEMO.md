@@ -47,7 +47,7 @@ Los escenarios económicos son simulaciones, no ahorros demostrados. Home B se p
 ## Material de presentación
 
 - Writeup: `docs/WRITEUP_3_PAGINAS.md`; verificar paginación, plantilla y enlaces en el formato de entrega.
-- Resultados de ventana corta: `evidencias/etapa8/INFORME_PASO_5_VENTANAS.md` y `evidencias/etapa8/NOTA_TRAZABILIDAD_EXPERIMENTO_VENTANAS_V1.md`.
-- Guion: `evidencias/etapa7/GUION_PRESENTACION.md`.
-- Presentación editable: consultar el enlace en `evidencias/etapa7/PRESENTACION.md` y comprobar acceso de terceros.
+- Resultados de ventana corta: `evidencias/ventanas_y_fuentes_externas/INFORME_PASO_5_VENTANAS.md` y `evidencias/ventanas_y_fuentes_externas/NOTA_TRAZABILIDAD_EXPERIMENTO_VENTANAS_V1.md`.
+- Guion: `evidencias/entrega_y_revision/GUION_PRESENTACION.md`.
+- Presentación editable: consultar el enlace en `evidencias/entrega_y_revision/PRESENTACION.md` y comprobar acceso de terceros.
 - Antes de entregar: confirmar URL GitHub/Kaggle y accesos, plantilla y hora oficiales; no publicar datos SGCC, particiones, curvas privadas o identificadores sin revisar sus permisos.

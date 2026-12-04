@@ -3,5 +3,5 @@ __pycache__/
 *.py[cod]
 .env
 data/*.csv
-evidencias/data_analysis/particiones.csv
-evidencias/etapa8/demo_90d_privada/
+evidencias/datos_y_procedencia/particiones.csv
+evidencias/ventanas_y_fuentes_externas/demo_90d_privada/

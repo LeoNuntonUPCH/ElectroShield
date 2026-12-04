@@ -147,7 +147,7 @@ def half_counts(curve, split_at=517):
 def load_short_window_artifact(path=None):
     """Load and validate the fixed 90-day artifact without adapting its calendar."""
     root = Path(__file__).resolve().parent
-    artifact = path or root / "evidencias/etapa8/experimento_ventanas_v1/corte_2015-12-31/90d/modelo.joblib"
+    artifact = path or root / "evidencias/ventanas_y_fuentes_externas/experimento_ventanas_v1/corte_2015-12-31/90d/modelo.joblib"
     metadata_path = Path(artifact).with_name("metadatos.json")
     raw = Path(artifact).read_bytes()
     digest = hashlib.sha256(raw).hexdigest()
@@ -176,11 +176,11 @@ def load_short_window_artifact(path=None):
     return bundle, digest, str(Path(artifact).resolve()), calendar, metadata
 
 
-def create_app(bundle=None, scorer=score, digest=None, origin="ElectroShield/evidencias/etapa3/seleccion.joblib",
+def create_app(bundle=None, scorer=score, digest=None, origin="ElectroShield/evidencias/modelo_historico/seleccion.joblib",
                short_bundle=None, short_digest=None,
-               short_origin="ElectroShield/evidencias/etapa8/experimento_ventanas_v1/corte_2015-12-31/90d/modelo.joblib"):
+               short_origin="ElectroShield/evidencias/ventanas_y_fuentes_externas/experimento_ventanas_v1/corte_2015-12-31/90d/modelo.joblib"):
     if bundle is None:
-        data = (Path(__file__).resolve().parent / "evidencias/etapa3/seleccion.joblib").read_bytes()
+        data = (Path(__file__).resolve().parent / "evidencias/modelo_historico/seleccion.joblib").read_bytes()
         digest = hashlib.sha256(data).hexdigest()
         bundle = joblib.load(io.BytesIO(data))
     days = dict(sorted(_calendar(bundle["dates"]).items()))

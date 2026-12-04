@@ -1,4 +1,4 @@
--r evidencias/etapa3/requirements.txt
+-r evidencias/modelo_historico/requirements.txt
 fastapi==0.165.1
 uvicorn==0.55.0
 python-multipart==0.0.34
