@@ -1,0 +1,28 @@
+{
+  "datos_sha256": "99f8fd315626b1f729a9a03a97cb52ed097ab4d43e5771e21554c9e0c369b9b7",
+  "particiones_sha256": "7c2b9260173ae57b8f6c4d491ad62d0e12ad9edfe4d93f5f97bf9e36ee18796b",
+  "filas_con_lecturas": 42367,
+  "series_vacias_excluidas": 5,
+  "duraciones": [
+    90,
+    365
+  ],
+  "coberturas": [
+    0.8,
+    0.9,
+    0.95
+  ],
+  "cortes": [
+    "2014-12-31",
+    "2015-03-31",
+    "2015-06-30",
+    "2015-09-30",
+    "2015-12-31",
+    "2016-03-31",
+    "2016-06-30",
+    "2016-09-30",
+    "2016-10-31"
+  ],
+  "conteos_son_elegibilidad_no_metricas": true,
+  "test_incluido_solo_para_desglose_descriptivo_no_seleccion": true
+}

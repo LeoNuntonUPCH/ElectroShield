@@ -1,0 +1,39 @@
+{
+  "hashes": {
+    "data/sgcc_original.csv": "99f8fd315626b1f729a9a03a97cb52ed097ab4d43e5771e21554c9e0c369b9b7",
+    "data_analysis/particiones.csv": "7c2b9260173ae57b8f6c4d491ad62d0e12ad9edfe4d93f5f97bf9e36ee18796b",
+    "etapa3/corridas.json": "9d0773c1a227348fb47b417f695acf4168bd0ff006f4c11db2aa9f124349f8da",
+    "etapa3/validacion.csv": "233a6aef22e1bff7ec27c0b3a74ef66499f2e7f1962e50aa10255021d8c80f4e",
+    "etapa3/seleccion.joblib": "c2f816c894f8bd8592876100f094bb01a8e9d6fe2ab901c9dce5f8a5a973fed9",
+    "etapa3/requirements.txt": "9c55190bb8d8a07004577d59c1b965ba4e00bdd272555dbef2712c322cb172aa"
+  },
+  "versiones": {
+    "numpy": "2.3.5",
+    "pandas": "3.0.1",
+    "scikit-learn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "joblib": "1.6.0",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.8.0",
+    "narwhals": "2.30.0",
+    "cloudpickle": "3.1.3"
+  },
+  "python": "3.12.14",
+  "excluidos": [
+    "[ID-RESERVADO]"
+  ],
+  "suministros": 6357,
+  "K_principal": 100,
+  "K_adicionales": [
+    50,
+    200
+  ],
+  "orden": [
+    "score DESC",
+    "CONS_NO ASC"
+  ],
+  "validacion_reproducida": [
+    "lightgbm",
+    "caida"
+  ]
+}

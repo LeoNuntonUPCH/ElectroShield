@@ -50,7 +50,7 @@ flowchart LR
     F --> G[Analista revisa y decide si solicita visita]
 ~~~
 
-La arquitectura conecta el [informe de integración](../etapa5/INFORME_INTEGRACION.md) con el criterio de viabilidad del [plan del curso](../../PLAN_ElectroShield.md). Las series sin lecturas se excluyen y los huecos se muestran al analista para evitar decisiones basadas en curvas inventadas. La decisión de visitar requiere revisión humana. Para extrapolar a una distribuidora se propone un piloto local que registre visitas, costos, energía y cobros con seguimiento de 180 días. La simulación comparativa utiliza las métricas agregadas por fuera de ese flujo.
+La arquitectura conecta el [informe de integración](../etapa5/INFORME_INTEGRACION.md) con el criterio de viabilidad del plan del curso (no incluido en esta copia pública). Las series sin lecturas se excluyen y los huecos se muestran al analista para evitar decisiones basadas en curvas inventadas. La decisión de visitar requiere revisión humana. Para extrapolar a una distribuidora se propone un piloto local que registre visitas, costos, energía y cobros con seguimiento de 180 días. La simulación comparativa utiliza las métricas agregadas por fuera de ese flujo.
 
 ## Reproducción
 

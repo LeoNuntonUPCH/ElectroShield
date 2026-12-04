@@ -30,6 +30,6 @@ with sync_playwright() as p:
     download = event.value
     content = Path(download.path()).read_text(encoding='utf-8')
     assert 'diario-90-externo-v3-exploratorio' in content
-    assert 'MAC000002' in content and 'MAC000003' in content
+    assert len(content.strip().splitlines()) == 3
     print('OK: archivo LCL, 2 resultados, cambio de curva y exportación experimental')
     browser.close()

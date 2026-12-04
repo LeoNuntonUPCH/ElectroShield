@@ -1,0 +1,73 @@
+# Revisión final técnica — ElectroShield, etapa 7
+
+Fecha: 3 de diciembre de 2026. Revisión asistida con Codex; no consta aprobación humana formal. Se revisaron `AGENTS.md` y `INFORME_CONTEXTO_CONTINUACION.md` desde el ZIP privado de continuación, el plan, la guía `DEMO.md`, la guía de presentación y los informes de etapas 5 y 6. No se volvió a consultar test ni se reentrenó el modelo.
+
+## Prioridades para el equipo
+
+1. **Instalación limpia pendiente.** El recorrido en navegador se completó posteriormente en este equipo con el entorno preexistente y Uvicorn fuera del entorno aislado. La instalación en un entorno vacío no pudo completarse por resolución del índice de paquetes; la prueba Python anterior quedó detenida. Verificar instalación y prueba en limpio en el equipo de destino.
+2. **Crítico para entregar: publicación y requisitos por confirmar.** El Writeup declara pendientes su incorporación a la plantilla, URL de GitHub/Kaggle accesible, comprobación desde otra sesión, formato/hora oficiales y extensión final de tres páginas. La demo web o video y el ensayo requieren confirmación. No se comprobó acceso externo de la presentación de Spaces ni disponibilidad pública del paquete. No publicar datos SGCC, particiones o rankings individuales sin resolver permisos.
+3. **Paquete de demostración incompleto como entrega integral.** El ZIP mínimo incluye los archivos de ejecución, pero omite el Writeup, documentación y evidencias enlazadas. Dos archivos empaquetados están desactualizados. Elvis y el equipo deben decidir si entregan un paquete complementario y actualizar el ZIP o sus enlaces, evitando distribuir datos no autorizados. Véase el contraste posterior.
+4. **Comprobar en destino:** legibilidad de la presentación/arquitectura y disponibilidad de dependencias en el equipo de destino. El rendimiento SGCC y las cifras económicas no equivalen a visitas ni ahorros reales.
+
+## Comprobaciones
+
+| comprobación | resultado | evidencia | problema o pendiente |
+|---|---|---|---|
+| Inventario de la guía | Cumple localmente | Existen los 22 archivos concretos del inventario, incluidos ambos requisitos, modelo, panel, pruebas, `success.csv` y CSV de referencia. SHA-256 del modelo `c2f816c894f8bd8592876100f094bb01a8e9d6fe2ab901c9dce5f8a5a973fed9`. | No demuestra que el paquete final o una URL externa los incluya. |
+| Rutas y comandos | Corregidas en las versiones actuales | `DEMO.md` crea `.venv`, describe alternativa a `py` y `GUIA_DEMO_PRESENTACION.md` usa `python -m uvicorn` con ese entorno. | Las referencias de documentación del ZIP mínimo aún están incompletas; ver contraste posterior. |
+| Entorno limpio | No completado | Se creó un venv Python 3.12.14 sin paquetes globales y se ejecutó `pip install -r requirements-api.txt --retries 1 --timeout 5`; falló la resolución DNS del índice para `numpy==2.3.5`. | No se instalaron ni validaron todas las dependencias en limpio. No es evidencia de que las versiones no existan. |
+| Entorno existente | Condicionado | `.venv-stage3` con Python 3.12.14 y paquetes preexistentes: `pip check` informó `No broken requirements found`; Node 24. | No equivale a instalación limpia; no se probó en otra computadora. |
+| Arranque y HTTP local (primer intento) | No aprobado en ese intento | Intento de Uvicorn con modelo existente y puerto local 18765; la petición a `/` no obtuvo respuesta durante 20 segundos y el proceso fue detenido. `create_app()` sí se construyó separadamente. | No se identificó la causa del bloqueo; repetir fuera de este entorno. No se comprobó la respuesta HTTP ni apertura actual del panel. |
+| Lote y K, cálculo directo | Cumple sin HTTP | Llamada directa a `prioritize` y `score` con `success.csv`, modelo guardado y K=2: 4 recibidos, 3 válidos, 2 aplicados, `VACIA` excluido; Z001 0,8371357766061602, Z002 0,8347416975352367, cada curva con 1034 valores. | No equivale a cargar el archivo ni seleccionar K en el panel; coincide con el informe de etapa 5 y la referencia. |
+| Curva en interfaz (primer intento) | No comprobada en ese intento | El cálculo directo devuelve 1034 valores por suministro. `etapa5/INFORME_INTEGRACION.md` registra una verificación anterior de navegador. | No se alternaron curvas en navegador en esta revisión. |
+| CSV desde interfaz (primer intento) | No comprobado en ese intento | Las puntuaciones directas coinciden con `etapa5/evidencias/download_priorizacion_api.csv`; prueba Node de panel aprobada. | No se descargó ni comparó un CSV generado en un navegador en esta revisión. |
+| Prueba principal Python | No completada | `python -B -m unittest discover -s tests -p test_api.py -v` usando el entorno existente inició `test_bad_inputs` pero quedó detenida; se interrumpió después de esperar. Se intentó también con hilos BLAS/OMP limitados. | No se declara aprobada ni fallida; investigar/repetir en destino. Aviso observado: `StarletteDeprecationWarning`. |
+| Prueba principal Node | Aprobada | `node tests/test_panel_api.cjs`: OK, éxito, cupo reducido, cero válidos, errores, timeout, orden, exportación y calendario. | Respuestas controladas, sin navegador ni API real. |
+| Writeup, etapa 3 | Coincide | `corridas.json`: AP 0,326344794 y ROC-AUC 0,788246198 redondean a 0,3263 y 0,7882; 150 árboles y tasa 0,05. `REVISION_ETAPA3.md`: 13/16 y 238/730 en validación. | La consulta previa de test está documentada; no recalculada. |
+| Writeup, etapa 4 | Coincide | `metricas.csv` y `registro.json`: K=100, 65/100 frente a 2/100, 542 positivos y 6357 elegibles; coberturas 11,99 % y 0,37 %; AP 0,3367 y 0,0638. | La regla empata en el corte; se declara el desempate. |
+| Writeup, etapa 6 | Coincide | `resultados.csv`: conservador −10437/−14859,60; base 1689/−11578,80; optimista 18378/−8157,60 (LightGBM/caída, S/). | Valores simulados a 180 días, sujetos a supuestos. El SHA-256 del CSV sigue siendo `7643efad37ca7c2e3b82732d404faa2f4d083a9ba915f0bbedc11076d1a47bb2`. |
+| Presentación disponible | Cifras textuales verificadas | Se accedió al documento de Spaces y se inspeccionaron las nueve diapositivas y sus cuadros de texto: diapositivas 4, 5 y 8 coinciden con las cifras de etapas 3, 4 y 6; la 5 menciona consulta previa y empate. | No se verificó visualmente proyección, imagen de arquitectura ni acceso de un tercero. `GUION_PRESENTACION.md` coincide con las mismas cifras. |
+| Integridad | Cumple en alcance ejecutado | No se escribieron datos, particiones, modelo ni métricas; el procesamiento usó el lote sintético y el modelo guardado. | La prueba no es evaluación nueva sobre test ni aprobación humana. |
+
+## Condiciones y alcance
+
+Windows, Python 3.12.14 del entorno preexistente, Node 24, modelo de confianza del equipo. Se creó un entorno virtual nuevo separado para intentar la instalación, que no logró descargar paquetes por un error de resolución DNS. Las llamadas directas al modelo procesaron solo el lote sintético de demostración. No se cambió código ni documentación de Elvis; este informe es una revisión, no un certificado de entrega.
+
+## Demostración posterior en este equipo
+
+Codex ejecutó el panel con el entorno Python existente y Uvicorn fuera del entorno aislado. En el navegador cargó el lote sintético `etapa5/evidencias/success.csv` con K=2: cuatro registros recibidos, tres válidos, `VACIA` excluido y Z001 y Z002 mostrados en ese orden. Pulsó «Ver curva» en cada fila y el título cambió entre ambos suministros. Descargó `priorizacion_api.csv` y lo comparó con `etapa5/evidencias/download_priorizacion_api.csv`: contenido y bytes idénticos, SHA-256 `d20370d7a98f81dd2f588269892f7155b9fdf509ba62b103432b9fec6a7ef7bd`.
+
+Esta demostración satisfactoria utilizó dependencias previamente instaladas: no constituye una instalación limpia ni una aprobación humana formal. La instalación limpia sigue pendiente por el fallo de acceso al índice de paquetes descrito arriba.
+
+## Contraste de materiales actualizados — etapa 7
+
+Se revisaron los archivos disponibles en el árbol de trabajo y el ZIP `etapa7/ElectroShield_demo.zip` (17 entradas). No se repitieron pruebas ya respaldadas ni se modificaron cálculos, datos, particiones o modelo.
+
+| comprobación | resultado | evidencia | problema o pendiente |
+|---|---|---|---|
+| Guía y guion de demostración | Coherentes en el árbol actual | `DEMO.md` crea/activa `.venv`, instala `requirements-api.txt` y arranca `python -m uvicorn api:create_app --factory --host 127.0.0.1 --port 8000`; `GUIA_DEMO_PRESENTACION.md` remite a la misma instalación y usa el mismo comando. | `py` no estaba disponible en el intento anterior; la guía ahora indica alternativa con `python`. En otro equipo debe verificarse la versión. |
+| Nueva instalación limpia | Reportada, sin comprobante independiente localizado | El `DEMO.md` actualizado informa una repetición con Python 3.12, `pip install --no-cache-dir ...` y `pip check`, ambos con código 0. | A diferencia del intento propio fallido documentado arriba, no se localizaron salida o registro independiente de esa repetición. No se marca como aprobada por esta revisión; Elvis debe aportar o enlazar su evidencia y repetirla en el equipo de destino si corresponde. |
+| Presentación y Writeup: cifras | Coinciden en lo comprobado | El Writeup y las diapositivas 4 y 5 de Spaces, revisión 7, presentan AP 0,3263, ROC-AUC 0,7882, K=100, 65/100, 2/100 y coberturas 11,99 % y 0,37 %, coherentes con `etapa3/corridas.json` y `etapa4/resultados/metricas.csv`. La vista guardada de la diapositiva 8 y el guion reproducen los seis beneficios de `etapa6/resultados.csv`. | Los valores de impacto son simulados. El gráfico de la diapositiva se cotejó mediante la vista local `etapa7/vista_economia.png`; verificar en el proyector y el acceso externo. |
+| Archivos de ejecución en ZIP | Presentes y coinciden con el árbol | Están `api.py`, `modelado.py`, `train_model.py`, `index.html`, `panel_api.js`, ambos archivos de requisitos, `etapa3/seleccion.joblib`, lote `success.csv`, CSV de referencia y dos pruebas. Se compararon los bytes de cada entrada con su archivo local. | Presencia no demuestra instalación en limpio ni funcionamiento en otro equipo. El ZIP no incluye datos históricos, particiones ni rankings individuales. |
+| Documentación de entrega en ZIP | Incompleta para entrega integral | Faltan `README.md`, `docs/PANEL_API.md`, `docs/WRITEUP_3_PAGINAS.md`, `docs/REGISTRO_FASES_1_A_5.md`, documentos/resultados de etapa 6 y `etapa7/PRESENTACION.md`. | Se denomina ZIP de demo: no se asume que deba contener la entrega íntegra, pero sus guías enlazan varios archivos ausentes. Elvis y Yhonaiker deben proporcionar material complementario accesible o ajustar referencias. La presentación existe en Spaces, no como PPTX local. |
+| Estado de entradas empaquetadas | Desactualizadas | Los bytes de `etapa7/GUION_PRESENTACION.md` y `etapa7/REVISION_FINAL.md` dentro del ZIP difieren de los archivos actuales. | El ZIP precede a los cambios del guion y a esta revisión. Elvis debe reconstruirlo o indicar cuál es la versión válida cuando el equipo cierre los archivos. |
+| Atribución de la demostración | Requiere precisión | `DEMO.md` y el Writeup afirman que Hector completó el recorrido según confirmación del equipo; la evidencia de esta conversación muestra que Codex lo ejecutó en este equipo a solicitud de Hector. | No se cuenta aquí con evidencia de ejecución personal ni de aprobación de Hector. Yhonaiker y Elvis deben verificar la atribución y distinguirla de la ejecución asistida registrada arriba. |
+
+**Actualización documental posterior:** el Writeup, `DEMO.md` y `GUIA_DEMO_PRESENTACION.md` ya atribuyen la ejecución a Codex a solicitud de Hector. La fila anterior conserva el hallazgo histórico. El contraste actualizado del ZIP y las acciones para el equipo están en [INFORME_ENTREGA_Y_ENLACES.md](INFORME_ENTREGA_Y_ENLACES.md); el ZIP aún no incorpora estas correcciones.
+
+**Pendientes de entrega:** fuente de evidencia de instalación limpia, material complementario y enlaces accesibles, empaquetado actualizado, plantilla/formato/hora oficiales, URL verificable por otra persona y ensayo en el equipo de presentación. La propia guía sigue identificando como pendientes el Writeup final en plantilla y la entrega de demo web o video. No se atribuye aprobación humana formal.
+
+## Revisión de correcciones de Leo — 4 de diciembre de 2026
+
+Revisión técnica con Codex; sin atribuir aprobación humana. Se usó el entorno Python existente y Uvicorn en `127.0.0.1:18765`, fuera del entorno aislado, porque el puerto 8000 ya estaba ocupado. No se modificaron datos, modelo ni métricas.
+
+| comprobación | resultado | evidencia | problema o pendiente |
+|---|---|---|---|
+| Arquitectura y heurística | Cumple | En `demostraciones.html` la pestaña de arquitectura indica que la heurística corre localmente sin modelo entrenado y que la Mesa principal usa la API y el LightGBM guardado; comprobado en navegador. | La frase «minimizando falsos positivos en campo» podría sugerir un efecto demostrado en campo. Leo debe reformularla como objetivo o hipótesis, sin atribuir validación real. |
+| Simulación | Cumple | La sección abierta muestra «SIMULADO», «datos simulados», modelo `sim-v0.1 (ejemplo estático)` y «no es modelo entrenado»; afirma que la API principal procesa el CSV con el modelo guardado. | Se distingue el ejemplo del flujo de API. |
+| Iconos y 404 | Cumple en el navegador probado | Ambos HTML declaran un favicon SVG mediante `data:`; se decodificaron y validaron ambos SVG. En las cargas de `/` y `/demostraciones`, la consola no mostró errores y el registro del servidor no registró solicitudes a `/favicon.ico`. | Evidencia limitada a este navegador y carga; no se inspeccionó el icono de la pestaña visualmente. |
+| ZIP | Cumple | `etapa7/ElectroShield_demo.zip` se abrió con `zipfile`; `testzip()` no detectó errores CRC en sus 18 entradas. Ambos HTML están incluidos y sus bytes coinciden con los archivos locales. | No se probó aquí una instalación desde el ZIP. |
+| Recorrido K=2 | Cumple | En el panel actual se cargó `success.csv`, se recibieron 4 registros, 3 válidos, 2 priorizados y se excluyó VACIA; el orden fue Z001, Z002. La respuesta POST fue HTTP 200. | Lote sintético, no visitas reales. |
+| Consulta de curva | Cumple | Se seleccionó «Ver consumo» para Z002 y se abrió «Ver lecturas diarias»; el panel identificó Z002 y mostró la curva y fechas. | Sin revisión del trazado punto por punto. |
+| Exportación | Cumple | Se descargó `priorizacion_api (1).csv`; SHA-256 `d20370d7a98f81dd2f588269892f7155b9fdf509ba62b103432b9fec6a7ef7bd`, igual al CSV de referencia. | Incluye Z001 y Z002, posiciones y puntuaciones completas. |
+

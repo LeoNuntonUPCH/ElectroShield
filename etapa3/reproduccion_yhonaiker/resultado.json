@@ -1,0 +1,65 @@
+{
+  "ejecutor": "Codex, a solicitud del usuario para la tarea de Yhonaiker",
+  "configuracion": {
+    "regla": "1 - media_segunda_mitad / (media_primera_mitad + 1e-5)",
+    "fechas_ordenadas": 1034,
+    "faltantes": "medias por lecturas observadas; razón indefinida imputada con mediana de train",
+    "mediana_ratio_train": 1.0772254000833932,
+    "semilla_corrida_original": 42
+  },
+  "conteos": {
+    "train": 29656,
+    "validation": 6354,
+    "validation_FLAG_1": 542,
+    "descartadas_sin_procesar": 6358,
+    "vacias_excluidas_train_validation": {
+      "train": 3,
+      "validation": 1
+    },
+    "ratio_indefinida_validation": 1425,
+    "filas_test_procesadas": 0
+  },
+  "validation": {
+    "AP": 0.06619758337738987,
+    "ROC_AUC": 0.37934017416567833
+  },
+  "referencia": {
+    "familia": "caida",
+    "division": "validation",
+    "arboles": null,
+    "AP": 0.06619758337738987,
+    "ROC_AUC": 0.37934017416567833,
+    "parametros": {}
+  },
+  "diferencia": {
+    "AP": 0.0,
+    "ROC_AUC": 0.0
+  },
+  "hashes_antes": {
+    "data/sgcc_original.csv": "99f8fd315626b1f729a9a03a97cb52ed097ab4d43e5771e21554c9e0c369b9b7",
+    "data_analysis/particiones.csv": "7c2b9260173ae57b8f6c4d491ad62d0e12ad9edfe4d93f5f97bf9e36ee18796b",
+    "etapa3/seleccion.joblib": "c2f816c894f8bd8592876100f094bb01a8e9d6fe2ab901c9dce5f8a5a973fed9",
+    "etapa3/corridas.json": "9d0773c1a227348fb47b417f695acf4168bd0ff006f4c11db2aa9f124349f8da",
+    "etapa3/validacion.csv": "233a6aef22e1bff7ec27c0b3a74ef66499f2e7f1962e50aa10255021d8c80f4e"
+  },
+  "hashes_despues": {
+    "data/sgcc_original.csv": "99f8fd315626b1f729a9a03a97cb52ed097ab4d43e5771e21554c9e0c369b9b7",
+    "data_analysis/particiones.csv": "7c2b9260173ae57b8f6c4d491ad62d0e12ad9edfe4d93f5f97bf9e36ee18796b",
+    "etapa3/seleccion.joblib": "c2f816c894f8bd8592876100f094bb01a8e9d6fe2ab901c9dce5f8a5a973fed9",
+    "etapa3/corridas.json": "9d0773c1a227348fb47b417f695acf4168bd0ff006f4c11db2aa9f124349f8da",
+    "etapa3/validacion.csv": "233a6aef22e1bff7ec27c0b3a74ef66499f2e7f1962e50aa10255021d8c80f4e"
+  },
+  "hash_ejecutor": "5fc708c1f2e6125b5a4834e26220b244b3e4eb8719328ad9ec2caac99149e712",
+  "version_python": "3.12.14",
+  "versiones": {
+    "numpy": "2.3.5",
+    "pandas": "3.0.1",
+    "scikit-learn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "joblib": "1.6.0",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.8.0",
+    "narwhals": "2.30.0",
+    "cloudpickle": "3.1.3"
+  }
+}
