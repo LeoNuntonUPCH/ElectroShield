@@ -1,0 +1,45 @@
+{
+  "visual": {
+    "status": "Respuesta recibida · Modelo por API.",
+    "rows": [
+      [
+        "1",
+        "V_LOW",
+        "0.837"
+      ],
+      [
+        "2",
+        "V_HIGH",
+        "0.837"
+      ]
+    ],
+    "summaryHidden": false,
+    "exportDisabled": false,
+    "notices": "",
+    "exclusions": ""
+  },
+  "invalidDate": {
+    "status": "FECHA_INVALIDA · Fecha inválida. · registro 1 · columna 2014/2/30",
+    "rows": [],
+    "summaryHidden": true,
+    "exportDisabled": true,
+    "notices": "",
+    "exclusions": ""
+  },
+  "invalidReading": {
+    "status": "LECTURA_INVALIDA · Se requiere un decimal finito. · registro 2 · columna 2014/1/1",
+    "rows": [],
+    "summaryHidden": true,
+    "exportDisabled": true,
+    "notices": "",
+    "exclusions": ""
+  },
+  "notFound": [],
+  "pageErrors": [],
+  "checks": {
+    "visualShowsSameRoundedDifferentOrder": true,
+    "invalidDateError": true,
+    "invalidReadingError": true,
+    "noPageErrors": true
+  }
+}

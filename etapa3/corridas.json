@@ -1,0 +1,185 @@
+{
+  "responsable": "Codex (ejecuci\u00f3n para ElectroShield)",
+  "fecha": "2026-12-02",
+  "python": "3.12.14",
+  "versiones": {
+    "numpy": "2.3.5",
+    "pandas": "3.0.1",
+    "scikit-learn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "joblib": "1.6.0",
+    "scipy": "1.18.1",
+    "threadpoolctl": "3.8.0",
+    "narwhals": "2.30.0",
+    "cloudpickle": "3.1.3"
+  },
+  "semilla": 42,
+  "caracteristicas": [
+    "media_total",
+    "std_total",
+    "max_consumo",
+    "min_consumo",
+    "dias_cero",
+    "proporcion_faltante",
+    "ratio_caida",
+    "coef_variacion"
+  ],
+  "hashes": {
+    "sgcc_original.csv": "99f8fd315626b1f729a9a03a97cb52ed097ab4d43e5771e21554c9e0c369b9b7",
+    "particiones.csv": "7c2b9260173ae57b8f6c4d491ad62d0e12ad9edfe4d93f5f97bf9e36ee18796b",
+    "modelado.py": "bd8193034fa2fb92e04dc537203dfb8139babeb04e43c6c2740fff3ef14e3350",
+    "train_model.py": "83c230e2d1849fcc273509328c86aa0127bc6a2b5f8171db4ed1f31ffbbda045"
+  },
+  "archivos": [
+    "corridas.json",
+    "validacion.csv",
+    "seleccion.joblib",
+    "requirements.txt"
+  ],
+  "corridas": [
+    {
+      "familia": "caida",
+      "division": "interna_train",
+      "arboles": null,
+      "AP": 0.06453538250274339
+    },
+    {
+      "familia": "caida",
+      "division": "validation",
+      "arboles": null,
+      "AP": 0.06619758337738987,
+      "ROC_AUC": 0.37934017416567833,
+      "parametros": {}
+    },
+    {
+      "familia": "isolation",
+      "division": "interna_train",
+      "arboles": 100,
+      "AP": 0.13127114097316547
+    },
+    {
+      "familia": "isolation",
+      "division": "interna_train",
+      "arboles": 150,
+      "AP": 0.1294262524637815
+    },
+    {
+      "familia": "isolation",
+      "division": "validation",
+      "arboles": 100,
+      "AP": 0.13483307687262575,
+      "ROC_AUC": 0.6226965839857986,
+      "parametros": {
+        "iso": {
+          "bootstrap": false,
+          "contamination": "auto",
+          "max_features": 1.0,
+          "max_samples": "auto",
+          "n_estimators": 100,
+          "n_jobs": 1,
+          "random_state": 42,
+          "verbose": 0,
+          "warm_start": false
+        }
+      }
+    },
+    {
+      "familia": "lightgbm",
+      "division": "interna_train",
+      "arboles": 100,
+      "AP": 0.32246925773179913
+    },
+    {
+      "familia": "lightgbm",
+      "division": "interna_train",
+      "arboles": 150,
+      "AP": 0.3238079031525233
+    },
+    {
+      "familia": "lightgbm",
+      "division": "validation",
+      "arboles": 150,
+      "AP": 0.326344794022471,
+      "ROC_AUC": 0.7882461975858575,
+      "parametros": {
+        "clf": {
+          "boosting_type": "gbdt",
+          "class_weight": "balanced",
+          "colsample_bytree": 1.0,
+          "importance_type": "split",
+          "learning_rate": 0.05,
+          "max_depth": -1,
+          "min_child_samples": 20,
+          "min_child_weight": 0.001,
+          "min_split_gain": 0.0,
+          "n_estimators": 150,
+          "n_jobs": 1,
+          "num_leaves": 31,
+          "objective": null,
+          "random_state": 42,
+          "reg_alpha": 0.0,
+          "reg_lambda": 0.0,
+          "subsample": 1.0,
+          "subsample_for_bin": 200000,
+          "subsample_freq": 0,
+          "verbosity": -1
+        }
+      }
+    },
+    {
+      "familia": "hibrido",
+      "division": "interna_train",
+      "arboles": 100,
+      "AP": 0.3197447115943524
+    },
+    {
+      "familia": "hibrido",
+      "division": "interna_train",
+      "arboles": 150,
+      "AP": 0.32629452386507085
+    },
+    {
+      "familia": "hibrido",
+      "division": "validation",
+      "arboles": 150,
+      "AP": 0.3177215723973119,
+      "ROC_AUC": 0.7841417299238375,
+      "parametros": {
+        "clf": {
+          "boosting_type": "gbdt",
+          "class_weight": "balanced",
+          "colsample_bytree": 1.0,
+          "importance_type": "split",
+          "learning_rate": 0.05,
+          "max_depth": -1,
+          "min_child_samples": 20,
+          "min_child_weight": 0.001,
+          "min_split_gain": 0.0,
+          "n_estimators": 150,
+          "n_jobs": 1,
+          "num_leaves": 31,
+          "objective": null,
+          "random_state": 42,
+          "reg_alpha": 0.0,
+          "reg_lambda": 0.0,
+          "subsample": 1.0,
+          "subsample_for_bin": 200000,
+          "subsample_freq": 0,
+          "verbosity": -1
+        },
+        "iso": {
+          "bootstrap": false,
+          "contamination": "auto",
+          "max_features": 1.0,
+          "max_samples": "auto",
+          "n_estimators": 100,
+          "n_jobs": 1,
+          "random_state": 42,
+          "verbose": 0,
+          "warm_start": false
+        }
+      }
+    }
+  ],
+  "seleccion": "lightgbm"
+}

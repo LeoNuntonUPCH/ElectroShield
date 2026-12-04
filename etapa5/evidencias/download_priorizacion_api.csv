@@ -1,0 +1,3 @@
+CONS_NO,posicion,puntuacion,modelo_version,modelo_origen
+"Z001",1,0.8371357766061602,"sha256:c2f816c894f8bd8592876100f094bb01a8e9d6fe2ab901c9dce5f8a5a973fed9","ElectroShield/etapa3/seleccion.joblib"
+"Z002",2,0.8347416975352367,"sha256:c2f816c894f8bd8592876100f094bb01a8e9d6fe2ab901c9dce5f8a5a973fed9","ElectroShield/etapa3/seleccion.joblib"

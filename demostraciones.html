@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%23153e32%22%2F%3E%3Cpath%20d%3D%22M18%203%207%2018h8l-2%2011%2012-17h-9z%22%20fill%3D%22%23dcf7d8%22%2F%3E%3C%2Fsvg%3E"><title>ElectroShield | Priorización de inspecciones</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --panel: #111827;
+    --card: #1e293b;
+    --border: #334155;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --primary: #38bdf8;
+    --accent: #10b981;
+    --danger: #ef4444;
+    --warn: #f59e0b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+  body { background: var(--bg); color: var(--text); line-height: 1.5; }
+  header { background: var(--panel); border-bottom: 1px solid var(--border); padding: 1.25rem 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+  header h1 { font-size: 1.35rem; color: var(--primary); display: flex; align-items: center; gap: 0.5rem; }
+  header p { color: var(--muted); font-size: 0.85rem; }
+  .badge { background: rgba(56, 189, 248, 0.15); color: var(--primary); padding: 0.35rem 0.75rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; border: 1px solid rgba(56, 189, 248, 0.3); }
+  .container { max-width: 1280px; margin: 0 auto; padding: 1.5rem 2rem; }
+  .controls { background: var(--panel); border: 1px solid var(--border); border-radius: 0.75rem; padding: 1.25rem; margin-bottom: 1.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; align-items: end; }
+  .control-group label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 0.4rem; }
+  .control-group input[type="number"], .control-group input[type="text"], .control-group input[type="file"], .control-group select { width: 100%; background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 0.5rem 0.75rem; border-radius: 0.5rem; font-size: 0.9rem; }
+  .control-group input[type="range"] { width: 100%; accent-color: var(--primary); }
+  .btn { background: var(--primary); color: #0f172a; border: none; padding: 0.55rem 1rem; border-radius: 0.5rem; font-weight: 700; cursor: pointer; font-size: 0.85rem; transition: opacity 0.2s; }
+  .btn:hover { opacity: 0.9; }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; color: #cbd5e1; border-color: #64748b; }
+  .btn-outline { background: transparent; color: var(--primary); border: 1px solid var(--primary); }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+  .kpi-card { background: var(--panel); border: 1px solid var(--border); border-radius: 0.75rem; padding: 1.15rem; }
+  .kpi-card .title { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .kpi-card .value { font-size: 1.7rem; font-weight: 700; margin: 0.3rem 0; }
+  .kpi-card .sub { font-size: 0.78rem; color: var(--accent); }
+  .kpi-card.danger .value { color: var(--danger); }
+  .kpi-card.accent .value { color: var(--accent); }
+  .grid-2 { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
+  @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+  .box { background: var(--panel); border: 1px solid var(--border); border-radius: 0.75rem; padding: 1.25rem; }
+  .box h2 { font-size: 1rem; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  th, td { padding: 0.65rem 0.75rem; text-align: left; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 600; background: rgba(30, 41, 59, 0.6); }
+  tr:hover { background: rgba(56, 189, 248, 0.07); cursor: pointer; }
+  tr.selected { background: rgba(56, 189, 248, 0.16); }
+  .pill { padding: 0.2rem 0.55rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+  .pill-high { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+  .pill-med { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
+  .pill-low { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
+  canvas { width: 100%; height: 260px; background: #0f172a; border-radius: 0.5rem; border: 1px solid var(--border); display: block; }
+  .tabs { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+  .tab { background: var(--card); color: var(--muted); border: 1px solid var(--border); padding: 0.45rem 0.9rem; border-radius: 0.5rem; cursor: pointer; font-size: 0.85rem; font-weight: 600; }
+  .tab.active { background: var(--primary); color: #0f172a; border-color: var(--primary); }
+  .hidden { display: none; }
+  .arch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+  .arch-step { background: var(--card); border: 1px solid var(--border); border-radius: 0.6rem; padding: 1rem; }
+  .arch-step h3 { color: var(--primary); font-size: 0.9rem; margin-bottom: 0.4rem; }
+  .arch-step p { font-size: 0.82rem; color: var(--muted); }
+  .status-banner { padding: 0.75rem 1rem; border-radius: 0.6rem; margin-bottom: 1rem; font-size: 0.84rem; line-height: 1.45; border: 1px solid var(--border); }
+  .status-error { background: rgba(239, 68, 68, 0.14); border-color: rgba(239, 68, 68, 0.5); color: #fecaca; }
+  .status-warning { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.5); color: #fde68a; }
+  .status-info { background: rgba(56, 189, 248, 0.12); border-color: rgba(56, 189, 248, 0.45); color: #bae6fd; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>⚡ ElectroShield</h1>
+    <p>Demostración para priorizar inspecciones de suministros eléctricos</p>
+  </div>
+  <div style="display:flex; gap:0.6rem; align-items:center;">
+    <span class="badge">Panel y API</span>
+  </div>
+</header>
+
+<div class="container">
+  <p><a href="/">Volver a la Mesa de inspección</a></p><div class="tabs">
+    <button class="tab active" onclick="switchTab('dashboard', this)">📊 Panel de Fiscalización & ROI</button>
+    <button class="tab" onclick="switchTab('architecture', this)">🧠 Arquitectura ML & Evaluación (Rúbrica)</button>
+  </div>
+
+  <div id="tab-dashboard">
+    
+    <details id="heuristica"><summary style="cursor:pointer;margin:1rem 0;color:var(--primary);font-weight:700">Heurística local · abrir demostración</summary>
+    <button class="btn btn-outline" type="button" onclick="exportCSV()" style="margin-bottom:1rem">Exportar datos de heurística local</button>
+    <div class="controls">
+      <div class="control-group">
+        <label>Tarifa Promedio (S/ por kWh)</label>
+        <input type="number" id="tarifa" value="0.78" step="0.02" onchange="recalculate()">
+      </div>
+      <div class="control-group">
+        <label for="costoVisita">Costo Visita Cuadrilla (S/ por inspección)</label>
+        <input type="number" id="costoVisita" value="120" min="0" step="any" required aria-describedby="errorCosto" oninput="recalculate()">
+        <span id="errorCosto" role="status" aria-live="polite"></span>
+      </div>
+      <div class="control-group">
+        <label>Umbral Probabilidad Fraude: <strong id="umbralVal" style="color:var(--primary)">65%</strong></label>
+        <input type="range" id="umbral" min="30" max="90" value="65" oninput="recalculate()">
+      </div>
+      <div class="control-group">
+        <label>Cargar CSV de Medidores (Opcional)</label>
+        <input type="file" id="csvInput" accept=".csv" onchange="handleCSV(event)">
+      </div>
+    </div>
+    <div id="heuristicNote" class="status-banner status-warning" role="note">
+      <strong>Nota de demostración (heurística local):</strong> La puntuación mostrada proviene de una fórmula determinística local, <strong>no de un modelo ML validado</strong>. Las lecturas faltantes se sustituyen temporalmente por <code>0</code>, lo que puede distorsionar la puntuación. Las alertas priorizan inspecciones y no confirman hurto.
+    </div>
+    <div id="csvStatus" class="status-banner hidden" role="status" aria-live="polite"></div>
+
+    <div class="kpis">
+      <div class="kpi-card">
+        <div class="title">Suministros Auditados</div>
+        <div class="value" id="kpiTotal">0</div>
+        <div class="sub">Series temporales de 90 días</div>
+      </div>
+      <div class="kpi-card danger">
+        <div class="title">Alertas de Alto Riesgo</div>
+        <div class="value" id="kpiAlertas">0</div>
+        <div class="sub" id="kpiTasa">0% de la red analizada</div>
+      </div>
+      <div class="kpi-card">
+        <div class="title">Energía Recuperable (6 meses)</div>
+        <div class="value" id="kpiKwh">0 kWh</div>
+        <div class="sub">Estimación por caída anómala</div>
+      </div>
+      <div class="kpi-card accent">
+        <div class="title">Beneficio Neto Proyectado</div>
+        <div class="value" id="kpiNeto">S/ 0.00</div>
+        <div class="sub" id="kpiRoi">ROI operativo estimado</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="box">
+        <h2>
+          <span>📋 Priorización de Suministros Sospechosos</span>
+          <span style="font-size:0.78rem; color:var(--muted); font-weight:normal;">Haz clic en una fila para auditar curva</span>
+        </h2>
+        <div style="max-height: 360px; overflow-y: auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Suministro</th>
+                <th>Distrito</th>
+                <th>Ratio Caída</th>
+                <th>Anomaly Score</th>
+                <th>Prob. Fraude</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="box">
+        <h2>
+          <span id="chartTitle">📈 Curva de Consumo Diario (kWh)</span>
+          <span id="chartBadge" class="pill pill-high">Riesgo Alto</span>
+        </h2>
+        <canvas id="consumoChart" width="520" height="260"></canvas>
+        <p id="chartInsight" style="margin-top:0.85rem; font-size:0.84rem; color:var(--muted);"></p>
+      </div>
+    </div>
+
+    </details>
+    <details><summary style="cursor:pointer;margin:1rem 0;color:var(--primary);font-weight:700">Simulación · abrir ejemplo de respuesta</summary>
+    <div class="box" id="modelViewBox" style="margin-top:1rem;">
+      <h2>
+        <span>🤖 Vista de Respuesta de Modelo <span class="pill pill-med" style="margin-left:0.4rem;">SIMULADO · Etapa 3</span></span>
+        <span style="display:flex; gap:0.5rem;">
+          <button class="btn btn-outline" type="button" onclick="loadSimulatedModelExample('complete')">Ejemplo completo</button>
+          <button class="btn btn-outline" type="button" onclick="loadSimulatedModelExample('missing')">Campos ausentes</button>
+        </span>
+      </h2>
+      <p style="font-size:0.82rem; color:var(--muted); margin-bottom:0.85rem;">
+        Este ejemplo usa <strong>datos simulados</strong> para mostrar una respuesta completa o con campos ausentes. En la Mesa de inspección principal, la API procesa el CSV con el modelo guardado.
+      </p>
+      <div class="kpis" style="margin-bottom:0.9rem;">
+        <div class="kpi-card">
+          <div class="title">Identificador</div>
+          <div class="value" id="mvId" style="font-size:1.1rem;">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="title">Puntuación recibida</div>
+          <div class="value" id="mvScore" style="font-size:1.1rem;">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="title">Versión del modelo</div>
+          <div class="value" id="mvVersion" style="font-size:1.0rem;">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="title">Origen del modelo</div>
+          <div class="value" id="mvOrigin" style="font-size:0.95rem; font-weight:600;">—</div>
+        </div>
+      </div>
+      <div id="mvCurveFallback" class="status-banner status-warning hidden" style="margin-bottom:0.5rem;"></div>
+      <canvas id="modelCurveChart" width="520" height="150"></canvas>
+    </div>
+    </details>
+  </div>
+
+  <div id="tab-architecture" class="hidden">
+    <div class="box" style="margin-bottom:1.5rem;">
+      <h2>Arquitectura de modelado evaluada (Criterios 1 y 4)</h2>
+      <p>Se compararon varias familias, incluida una variante híbrida. En validación se seleccionó LightGBM sin puntuación de anomalía. La heurística de esta página de demostraciones se ejecuta en el navegador, sin conexión al modelo entrenado. La Mesa de inspección principal sí utiliza la API para priorizar el lote con el modelo LightGBM guardado.</p>
+      <div class="arch-grid">
+        <div class="arch-step">
+          <h3>1. Ingesta & Limpieza (SGCC)</h3>
+          <p>Extracción de características de lecturas observadas; los valores indefinidos se imputan con medianas de entrenamiento.</p>
+        </div>
+        <div class="arch-step">
+          <h3>2. Capa No Supervisada</h3>
+          <p><strong>Isolation Forest</strong> se evaluó por separado y como componente de la variante híbrida; no forma parte del LightGBM seleccionado.</p>
+        </div>
+        <div class="arch-step">
+          <h3>3. Capa Supervisada</h3>
+          <p><strong>LightGBM</strong> con balanceo de clases (<code>class_weight='balanced'</code>) produce puntuaciones para priorizar suministros; estas no confirman hurto.</p>
+        </div>
+        <div class="arch-step">
+          <h3>4. Impacto Financiero (OSINERGMIN)</h3>
+          <p>Las cuadrillas pueden usar el retorno económico esperado para priorizar sus visitas. El objetivo es reducir las inspecciones en las que no se encuentra una irregularidad. Queda por comprobar en campo si se logra esa reducción.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="box">
+      <!-- Corrección de métricas: Leo, con Codex, 2026-12-02. Fuentes: etapa3/corridas.json, REVISION_ETAPA3.md y precision_at_k.py. -->
+      <h2>Métricas de validación del modelo entrenado (SGCC)</h2>
+      <p>Resultados guardados de <strong>LightGBM sin puntuación de anomalía</strong> en validación. Estas cifras corresponden a la evaluación del modelo. La heurística local de esta página de demostraciones se calcula por separado.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Métrica</th>
+            <th>Resultado en validación</th>
+            <th>Interpretación</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>ROC-AUC</strong></td>
+            <td>0,7882</td>
+            <td>Capacidad de ordenar casos positivos por encima de negativos.</td>
+          </tr>
+          <tr>
+            <td><strong>Precisión promedio (AP)</strong></td>
+            <td>0,3263</td>
+            <td>Resume la precisión y la cobertura a lo largo de distintos umbrales.</td>
+          </tr>
+          <tr>
+            <td><strong>Precisión al umbral 0,65</strong></td>
+            <td>238/730 = 32,60 %</td>
+            <td>Proporción con FLAG positivo entre los suministros con puntuación de al menos 0,65.</td>
+          </tr>
+          <tr>
+            <td><strong>Precisión@10</strong></td>
+            <td>8/10 = 80 %</td>
+            <td>Proporción con FLAG positivo entre los 10 suministros de mayor puntuación.</td>
+          </tr>
+          <tr>
+            <td><strong>Precisión@16</strong></td>
+            <td>13/16 = 81,25 %</td>
+            <td>Proporción con FLAG positivo entre los 16 suministros de mayor puntuación.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+
+<script>
+const distritos = ["San Juan de Lurigancho", "Comas", "Ate", "Villa El Salvador", "Callao", "Los Olivos", "Chorrillos"];
+let dataset = [];
+let selectedIndex = 0;
+
+function generateDemoData() {
+  const rows = [];
+  for (let i = 0; i < 40; i++) {
+    const id = "SUM-" + (202601 + i);
+    const distrito = distritos[i % distritos.length];
+    const isFraud = (i % 4 === 0 || i % 7 === 0);
+    const base = 12 + (i % 15) * 1.4;
+    const serie = [];
+    const cutDay = 35 + (i % 25);
+    for (let d = 0; d < 90; d++) {
+      let val = base + Math.sin(d / 3) * 2.1 + ((i * 7 + d * 13) % 10 - 5) * 0.35;
+      if (isFraud && d >= cutDay) {
+        val = val * (0.18 + (i % 3) * 0.08);
+      }
+      serie.push(Math.max(0.5, Number(val.toFixed(2))));
+    }
+    rows.push(scoreSeries(id, distrito, serie));
+  }
+  return rows.sort((a, b) => b.prob - a.prob);
+}
+
+function scoreSeries(id, distrito, serie) {
+  const mid = Math.floor(serie.length / 2);
+  const firstHalf = serie.slice(0, mid);
+  const secondHalf = serie.slice(mid);
+  const mean1 = firstHalf.reduce((a, b) => a + b, 0) / firstHalf.length;
+  const mean2 = secondHalf.reduce((a, b) => a + b, 0) / secondHalf.length;
+  const ratio = mean2 / (mean1 + 0.001);
+  const meanAll = (mean1 + mean2) / 2;
+  const std = Math.sqrt(serie.reduce((s, v) => s + Math.pow(v - meanAll, 2), 0) / serie.length);
+  const cv = std / (meanAll + 0.001);
+
+  // Emulación determinística del pipeline híbrido Isolation Forest + LightGBM
+  let anomaly = Math.min(0.99, Math.max(0.05, (1 - ratio) * 0.85 + cv * 0.35));
+  let logit = -2.4 + (1 - ratio) * 4.8 + anomaly * 2.2 + (cv > 0.35 ? 0.9 : 0);
+  let prob = 1 / (1 + Math.exp(-logit));
+  prob = Math.min(0.985, Math.max(0.03, prob));
+
+  return {
+    id,
+    distrito,
+    serie,
+    mean1: Number(mean1.toFixed(2)),
+    mean2: Number(mean2.toFixed(2)),
+    ratio: Number(ratio.toFixed(2)),
+    anomaly: Number(anomaly.toFixed(3)),
+    prob: Number(prob.toFixed(3))
+  };
+}
+
+function recalculate() {
+  const tarifa = parseFloat(document.getElementById("tarifa").value) || 0.78;
+  const campoCosto = document.getElementById("costoVisita");
+  const costoVisita = campoCosto.valueAsNumber;
+  const costoValido = Number.isFinite(costoVisita) && costoVisita >= 0;
+  campoCosto.setAttribute("aria-invalid", String(!costoValido));
+  document.getElementById("errorCosto").textContent = costoValido ? "" :
+    "Introduce un costo por visita de cero o más soles (por defecto, S/ 120).";
+  const umbral = (parseInt(document.getElementById("umbral").value) || 65) / 100;
+  document.getElementById("umbralVal").innerText = Math.round(umbral * 100) + "%";
+
+  const sospechosos = dataset.filter(d => d.prob >= umbral);
+  const kwhRec = sospechosos.reduce((acc, d) => acc + Math.max(0, (d.mean1 - d.mean2)) * 180, 0);
+  const ingresoBruto = kwhRec * tarifa;
+  const costoTotal = sospechosos.length * costoVisita;
+  const neto = ingresoBruto - costoTotal;
+
+  document.getElementById("kpiTotal").innerText = dataset.length;
+  document.getElementById("kpiAlertas").innerText = sospechosos.length;
+  document.getElementById("kpiTasa").innerText = ((sospechosos.length / dataset.length) * 100).toFixed(1) + "% de la muestra";
+  document.getElementById("kpiKwh").innerText = Math.round(kwhRec).toLocaleString("es-PE") + " kWh";
+  document.getElementById("kpiNeto").innerText = costoValido
+    ? "S/ " + neto.toLocaleString("es-PE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "—";
+  document.getElementById("kpiRoi").innerText = !costoValido ? "Pendiente de un costo válido" :
+    costoTotal === 0 ? "ROI no definido (costo total cero)" :
+    "ROI operativo: " + ((neto / costoTotal) * 100).toFixed(0) + "%";
+
+  renderTable(umbral);
+  drawChart(dataset[selectedIndex] || dataset[0], umbral);
+}
+
+function renderTable(umbral) {
+  const tbody = document.getElementById("tableBody");
+  tbody.innerHTML = "";
+  dataset.forEach((row, idx) => {
+    const tr = document.createElement("tr");
+    if (idx === selectedIndex) tr.className = "selected";
+    tr.onclick = () => { selectedIndex = idx; renderTable(umbral); drawChart(row, umbral); };
+
+    let badge = `<span class="pill pill-low">Normal</span>`;
+    if (row.prob >= umbral) badge = `<span class="pill pill-high">Alto Riesgo</span>`;
+    else if (row.prob >= umbral - 0.15) badge = `<span class="pill pill-med">Revisión</span>`;
+
+    tr.innerHTML = `
+      <td><strong>${row.id}</strong></td>
+      <td>${row.distrito}</td>
+      <td>${row.ratio}x</td>
+      <td>${row.anomaly}</td>
+      <td><strong>${(row.prob * 100).toFixed(1)}%</strong></td>
+      <td>${badge}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function drawChart(item, umbral) {
+  if (!item) return;
+  document.getElementById("chartTitle").innerText = `📈 Curva de Consumo: ${item.id} (${item.distrito})`;
+  const badge = document.getElementById("chartBadge");
+  if (item.prob >= umbral) {
+    badge.className = "pill pill-high";
+    badge.innerText = `Prioridad Heurística Alta (${(item.prob * 100).toFixed(1)}%)`;
+  } else {
+    badge.className = "pill pill-low";
+    badge.innerText = `Prioridad Heurística Baja (${(item.prob * 100).toFixed(1)}%)`;
+  }
+
+  document.getElementById("chartInsight").innerText =
+    `Consumo promedio inicial: ${item.mean1} kWh/día → Consumo reciente: ${item.mean2} kWh/día (Ratio: ${item.ratio}x). ` +
+    (item.prob >= umbral
+      ? "⚠️ Patrón compatible con derivación clandestina o manipulación de medidor. Se recomienda orden de inspección inmediata."
+      : "✅ Variación dentro de los parámetros estacionales esperados.");
+
+  const canvas = document.getElementById("consumoChart");
+  const ctx = canvas.getContext("2d");
+  const w = canvas.width;
+  const h = canvas.height;
+  ctx.clearRect(0, 0, w, h);
+
+  const pad = 32;
+  const maxVal = Math.max(...item.serie) * 1.15;
+  const stepX = (w - pad * 2) / (item.serie.length - 1);
+
+  // Grid lines
+  ctx.strokeStyle = "#1e293b";
+  ctx.lineWidth = 1;
+  for (let i = 0; i <= 4; i++) {
+    const y = pad + ((h - pad * 2) / 4) * i;
+    ctx.beginPath();
+    ctx.moveTo(pad, y);
+    ctx.lineTo(w - pad, y);
+    ctx.stroke();
+    ctx.fillStyle = "#64748b";
+    ctx.font = "10px sans-serif";
+    ctx.fillText((maxVal * (1 - i / 4)).toFixed(0) + " kWh", 4, y + 3);
+  }
+
+  // Line series
+  ctx.strokeStyle = item.prob >= umbral ? "#ef4444" : "#38bdf8";
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  item.serie.forEach((val, i) => {
+    const x = pad + i * stepX;
+    const y = h - pad - (val / maxVal) * (h - pad * 2);
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  });
+  ctx.stroke();
+}
+
+function showCsvStatus(type, html) {
+  const el = document.getElementById("csvStatus");
+  if (!el) return;
+  el.className = `status-banner status-${type}`;
+  el.innerHTML = html;
+}
+
+function parseDateOrDayCol(col) {
+  const name = col.trim();
+  const dateMatch = name.match(/^(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})$/);
+  if (dateMatch) {
+    const y = Number(dateMatch[1]);
+    const m = Number(dateMatch[2]);
+    const d = Number(dateMatch[3]);
+    const dt = new Date(y, m - 1, d);
+    if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) {
+      return { valid: false, reason: "impossible_date", raw: name };
+    }
+    const norm = `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+    return { valid: true, kind: "date", key: norm, sortVal: dt.getTime(), raw: name };
+  }
+  const dayMatch = name.match(/^Dia_(\d+)$/i);
+  if (dayMatch) {
+    const dayNum = Number(dayMatch[1]);
+    return { valid: true, kind: "day", key: `Dia_${dayNum}`, sortVal: dayNum, raw: name };
+  }
+  return { valid: false, reason: "not_date", raw: name };
+}
+
+function handleCSV(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const raw = (e.target.result || "").trim();
+    if (!raw) {
+      showCsvStatus("error", "<strong>Error de carga:</strong> El archivo está vacío.");
+      return;
+    }
+    const lines = raw.split(/\r?\n/).filter(l => l.trim().length > 0);
+    if (lines.length < 2) {
+      showCsvStatus("error", "<strong>Error de carga:</strong> El archivo no contiene filas de datos (solo encabezado o vacío).");
+      return;
+    }
+
+    const headers = lines[0].split(",").map(h => h.trim());
+    const consNoIdx = headers.indexOf("CONS_NO");
+    const sumIdIdx = headers.indexOf("Suministro_ID");
+    const idIdx = consNoIdx !== -1 ? consNoIdx : sumIdIdx;
+    if (idIdx === -1) {
+      showCsvStatus("error", "<strong>Error de esquema:</strong> Falta la columna obligatoria <code>CONS_NO</code> (o <code>Suministro_ID</code>).");
+      return;
+    }
+
+    const flagIdx = headers.indexOf("FLAG");
+    const distritoIdx = headers.indexOf("Distrito");
+    const dateCols = [];
+    const impossibleDates = [];
+    const seenDateKeys = new Set();
+    const duplicateDates = [];
+
+    headers.forEach((h, idx) => {
+      if (idx === idIdx || idx === flagIdx || idx === distritoIdx) return;
+      const parsedCol = parseDateOrDayCol(h);
+      if (!parsedCol.valid) {
+        if (parsedCol.reason === "impossible_date") impossibleDates.push(parsedCol.raw);
+        return;
+      }
+      if (seenDateKeys.has(parsedCol.key)) {
+        duplicateDates.push(parsedCol.raw);
+        return;
+      }
+      seenDateKeys.add(parsedCol.key);
+      dateCols.push({ idx, sortVal: parsedCol.sortVal, raw: parsedCol.raw });
+    });
+
+    if (impossibleDates.length > 0) {
+      showCsvStatus("error", `<strong>Error de esquema:</strong> Se detectaron fechas imposibles en el encabezado: <code>${impossibleDates.slice(0, 5).join(", ")}</code>.`);
+      return;
+    }
+    if (duplicateDates.length > 0) {
+      showCsvStatus("error", `<strong>Error de esquema:</strong> Se detectaron columnas de fecha repetidas: <code>${duplicateDates.slice(0, 5).join(", ")}</code>.`);
+      return;
+    }
+    if (dateCols.length === 0) {
+      showCsvStatus("error", "<strong>Error de esquema:</strong> No se encontraron columnas de fechas válidas (formato esperado <code>AAAA/M/D</code> o <code>Dia_N</code>).");
+      return;
+    }
+
+    let reorderedDates = false;
+    for (let i = 1; i < dateCols.length; i++) {
+      if (dateCols[i].sortVal < dateCols[i - 1].sortVal) {
+        reorderedDates = true;
+        break;
+      }
+    }
+    if (reorderedDates) {
+      dateCols.sort((a, b) => a.sortVal - b.sortVal);
+    }
+
+    const parsed = [];
+    const seenIds = new Set();
+    let duplicateIds = 0;
+    let malformedRows = 0;
+    let missingReadings = 0;
+    let nonNumericReadings = 0;
+
+    for (let i = 1; i < lines.length; i++) {
+      const cols = lines[i].split(",");
+      if (cols.length !== headers.length) {
+        malformedRows++;
+        continue;
+      }
+      const id = cols[idIdx].trim();
+      if (!id) {
+        malformedRows++;
+        continue;
+      }
+      if (seenIds.has(id)) {
+        duplicateIds++;
+        continue;
+      }
+      seenIds.add(id);
+
+      const distrito = distritoIdx !== -1 && cols[distritoIdx].trim()
+        ? cols[distritoIdx].trim()
+        : "SGCC (sin distrito)";
+
+      const serie = dateCols.map(dc => {
+        const cell = (cols[dc.idx] || "").trim();
+        if (cell === "") {
+          missingReadings++;
+          return 0; // Sustitución temporal de la heurística local; no representa consumo real cero
+        }
+        const num = Number(cell);
+        if (Number.isNaN(num)) {
+          nonNumericReadings++;
+          return 0;
+        }
+        return num;
+      });
+
+      parsed.push(scoreSeries(id, distrito, serie));
+    }
+
+    if (parsed.length === 0) {
+      showCsvStatus("error", "<strong>Archivo mal formado:</strong> Ninguna fila coincide con el número de columnas del encabezado o los identificadores están vacíos.");
+      return;
+    }
+
+    dataset = parsed.sort((a, b) => b.prob - a.prob);
+    selectedIndex = 0;
+    recalculate();
+
+    const notes = [];
+    notes.push(`<strong>Archivo cargado:</strong> ${parsed.length} suministros y ${dateCols.length} columnas de lectura.`);
+    if (flagIdx !== -1) {
+      notes.push("Columna <code>FLAG</code> detectada (el panel no valida etiquetas ni entrena modelos; su aptitud para entrenamiento supervisado depende de la validación del contrato de datos).");
+    } else {
+      notes.push("Columna <code>FLAG</code> ausente: válido solo para <strong>consulta/puntuación local</strong>; requiere <code>FLAG</code> válido para entrenamiento supervisado.");
+    }
+    if (reorderedDates) {
+      notes.push("Las columnas de fecha fueron ordenadas cronológicamente en memoria.");
+    }
+    if (duplicateIds > 0) {
+      notes.push(`Se omitieron ${duplicateIds} fila(s) con identificador duplicado.`);
+    }
+    if (missingReadings > 0 || nonNumericReadings > 0) {
+      notes.push(`<strong>Advertencia de faltantes:</strong> ${missingReadings} celdas vacías${nonNumericReadings > 0 ? ` y ${nonNumericReadings} no numéricas` : ""}. La heurística local las sustituye temporalmente por <code>0</code> para calcular la puntuación; <strong>esto no significa que el consumo real haya sido cero</strong>.`);
+    }
+    if (malformedRows > 0) {
+      notes.push(`Se omitieron ${malformedRows} fila(s) mal formadas.`);
+    }
+
+    const statusType = (missingReadings > 0 || nonNumericReadings > 0 || malformedRows > 0 || duplicateIds > 0) ? "warning" : "info";
+    showCsvStatus(statusType, notes.join(" "));
+  };
+  reader.readAsText(file);
+}
+
+function exportCSV() {
+  const umbral = (parseInt(document.getElementById("umbral").value) || 65) / 100;
+  const sospechosos = dataset.filter(d => d.prob >= umbral);
+  let csv = "Suministro_ID,Distrito,Consumo_Inicial_kWh,Consumo_Reciente_kWh,Ratio_Caida,Anomaly_Score,Probabilidad_Fraude\n";
+  sospechosos.forEach(r => {
+    csv += `${r.id},${r.distrito},${r.mean1},${r.mean2},${r.ratio},${r.anomaly},${r.prob}\n`;
+  });
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = "Ordenes_Fiscalizacion_SmartGridGuard.csv";
+  link.click();
+}
+
+function switchTab(tab, btn) {
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById("tab-dashboard").classList.toggle("hidden", tab !== "dashboard");
+  document.getElementById("tab-architecture").classList.toggle("hidden", tab !== "architecture");
+}
+
+function renderModelView(payload) {
+  const data = payload || {};
+  const hasId = typeof data.suministro_id === "string" && data.suministro_id.trim() !== "";
+  const hasScore = typeof data.puntuacion === "number" && !Number.isNaN(data.puntuacion);
+  const hasVersion = typeof data.modelo_version === "string" && data.modelo_version.trim() !== "";
+  const hasOrigin = typeof data.modelo_origen === "string" && data.modelo_origen.trim() !== "";
+  const hasCurve = Array.isArray(data.curva) && data.curva.length > 0;
+
+  document.getElementById("mvId").innerText = hasId ? data.suministro_id : "No disponible (ausente)";
+  document.getElementById("mvScore").innerText = hasScore ? data.puntuacion.toFixed(3) : "No disponible (ausente)";
+  document.getElementById("mvVersion").innerText = hasVersion ? data.modelo_version : "No disponible (ausente)";
+  document.getElementById("mvOrigin").innerText = hasOrigin ? data.modelo_origen : "No disponible (ausente)";
+
+  const canvas = document.getElementById("modelCurveChart");
+  const fallback = document.getElementById("mvCurveFallback");
+  const ctx = canvas.getContext("2d");
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  if (!hasCurve) {
+    fallback.className = "status-banner status-warning";
+    fallback.innerText = "Curva de consumo no disponible (campo ausente o vacío en la respuesta simulada).";
+    canvas.style.display = "none";
+    return;
+  }
+
+  fallback.className = "status-banner hidden";
+  canvas.style.display = "block";
+
+  const pad = 28, w = canvas.width - pad * 2, h = canvas.height - pad * 2;
+  const maxVal = Math.max(...data.curva, 1);
+  ctx.strokeStyle = "#334155";
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(pad, pad);
+  ctx.lineTo(pad, pad + h);
+  ctx.lineTo(pad + w, pad + h);
+  ctx.stroke();
+
+  ctx.strokeStyle = "#38bdf8";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  data.curva.forEach((v, idx) => {
+    const x = pad + (idx / Math.max(1, data.curva.length - 1)) * w;
+    const y = pad + h - (v / maxVal) * h;
+    if (idx === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  });
+  ctx.stroke();
+}
+
+function loadSimulatedModelExample(kind) {
+  if (kind === "missing") {
+    renderModelView({
+      suministro_id: "SIM-INCOMPLETO-002",
+      puntuacion: null,
+      modelo_version: "",
+      modelo_origen: undefined,
+      curva: []
+    });
+    return;
+  }
+  renderModelView({
+    suministro_id: "SIM-DEMO-001",
+    puntuacion: 0.874,
+    modelo_version: "sim-v0.1 (ejemplo estático)",
+    modelo_origen: "Simulación local en navegador (no es modelo entrenado)",
+    curva: [16.2, 15.8, 17.1, 16.5, 15.9, 16.4, 15.7, 4.1, 3.8, 4.3, 3.9, 4.0, 3.7, 4.2]
+  });
+}
+
+dataset = generateDemoData();
+recalculate();
+loadSimulatedModelExample("complete");
+</script>
+<script>
+function abrirHeuristica() {
+  if (location.hash === '#heuristica') document.getElementById('heuristica').open = true;
+}
+abrirHeuristica();
+addEventListener('hashchange', abrirHeuristica);
+</script>
+</body>
+</html>

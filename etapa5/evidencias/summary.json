@@ -1,0 +1,365 @@
+{
+  "dir": "C:\\Users\\leona\\AppData\\Local\\Temp\\opencode\\fase5_final",
+  "dates": 1034,
+  "artifact": "sha256:c2f816c894f8bd8592876100f094bb01a8e9d6fe2ab901c9dce5f8a5a973fed9",
+  "success": {
+    "python": {
+      "Z002": 0.8347416975352367,
+      "Z001": 0.8371357766061602,
+      "Z003": 0.7990283384033061
+    },
+    "api_status": 200,
+    "api": {
+      "k_solicitado": 2,
+      "k_aplicado": 2,
+      "recibidos": 4,
+      "validos": 3,
+      "avisos": [],
+      "excluidos": [
+        {
+          "suministro_id": "VACIA",
+          "codigo": "SIN_LECTURAS",
+          "registro": 5
+        }
+      ]
+    },
+    "rows": [
+      [
+        "Z001",
+        1,
+        0.8371357766061602
+      ],
+      [
+        "Z002",
+        2,
+        0.8347416975352367
+      ]
+    ]
+  },
+  "tie": {
+    "python": {
+      "B": 0.8371357766061602,
+      "A": 0.8371357766061602
+    },
+    "k1": [
+      [
+        "A",
+        1,
+        0.8371357766061602
+      ]
+    ],
+    "k1_meta": {
+      "k_solicitado": 1,
+      "k_aplicado": 1,
+      "recibidos": 3,
+      "validos": 2,
+      "avisos": [],
+      "excluidos": [
+        {
+          "suministro_id": "VACIA",
+          "codigo": "SIN_LECTURAS",
+          "registro": 4
+        }
+      ]
+    },
+    "k2": [
+      [
+        "A",
+        1,
+        0.8371357766061602
+      ],
+      [
+        "B",
+        2,
+        0.8371357766061602
+      ]
+    ],
+    "k2_meta": {
+      "k_solicitado": 2,
+      "k_aplicado": 2,
+      "recibidos": 3,
+      "validos": 2,
+      "avisos": [],
+      "excluidos": [
+        {
+          "suministro_id": "VACIA",
+          "codigo": "SIN_LECTURAS",
+          "registro": 4
+        }
+      ]
+    }
+  },
+  "reduced": {
+    "python": {
+      "R2": 0.7990283384033061,
+      "R1": 0.8347416975352367
+    },
+    "api": {
+      "k_solicitado": 5,
+      "k_aplicado": 2,
+      "recibidos": 3,
+      "validos": 2,
+      "avisos": [
+        {
+          "codigo": "CUPO_REDUCIDO",
+          "k_solicitado": 5,
+          "k_aplicado": 2
+        }
+      ],
+      "excluidos": [
+        {
+          "suministro_id": "R0",
+          "codigo": "SIN_LECTURAS",
+          "registro": 4
+        }
+      ]
+    },
+    "rows": [
+      [
+        "R1",
+        1,
+        0.8347416975352367
+      ],
+      [
+        "R2",
+        2,
+        0.7990283384033061
+      ]
+    ]
+  },
+  "zero": {
+    "api": {
+      "k_solicitado": 2,
+      "k_aplicado": 0,
+      "recibidos": 1,
+      "validos": 0,
+      "avisos": [
+        {
+          "codigo": "CUPO_REDUCIDO",
+          "k_solicitado": 2,
+          "k_aplicado": 0
+        }
+      ],
+      "excluidos": [
+        {
+          "suministro_id": "Z",
+          "codigo": "SIN_LECTURAS",
+          "registro": 2
+        }
+      ]
+    },
+    "rows": []
+  },
+  "missing": {
+    "python": {
+      "M1": 0.801816958549362,
+      "M2": 0.8347416975352367
+    },
+    "api": {
+      "k_solicitado": 2,
+      "k_aplicado": 2,
+      "recibidos": 3,
+      "validos": 2,
+      "avisos": [],
+      "excluidos": [
+        {
+          "suministro_id": "E",
+          "codigo": "SIN_LECTURAS",
+          "registro": 4
+        }
+      ]
+    },
+    "rows": [
+      [
+        "M2",
+        1,
+        0.8347416975352367
+      ],
+      [
+        "M1",
+        2,
+        0.801816958549362
+      ]
+    ]
+  },
+  "visual": {
+    "python": {
+      "V_LOW": 0.8371368523378445,
+      "V_HIGH": 0.8371357766061602
+    },
+    "api": {
+      "k_solicitado": 2,
+      "k_aplicado": 2,
+      "recibidos": 2,
+      "validos": 2,
+      "avisos": [],
+      "excluidos": []
+    },
+    "rows": [
+      [
+        "V_LOW",
+        1,
+        0.8371368523378445
+      ],
+      [
+        "V_HIGH",
+        2,
+        0.8371357766061602
+      ]
+    ]
+  },
+  "errors": {
+    "invalid_date": {
+      "status": 422,
+      "body": {
+        "errores": [
+          {
+            "codigo": "FECHA_INVALIDA",
+            "mensaje": "Fecha inválida.",
+            "registro": 1,
+            "columna": "2014/2/30"
+          }
+        ]
+      }
+    },
+    "missing_date": {
+      "status": 422,
+      "body": {
+        "errores": [
+          {
+            "codigo": "FECHA_AUSENTE",
+            "mensaje": "Falta la fecha.",
+            "registro": 1,
+            "columna": "2014-01-01"
+          }
+        ]
+      }
+    },
+    "extra_date": {
+      "status": 422,
+      "body": {
+        "errores": [
+          {
+            "codigo": "FECHA_EXTRA",
+            "mensaje": "Fecha adicional.",
+            "registro": 1,
+            "columna": "2016/11/1"
+          }
+        ]
+      }
+    },
+    "duplicate_date": {
+      "status": 422,
+      "body": {
+        "errores": [
+          {
+            "codigo": "FECHA_DUPLICADA",
+            "mensaje": "Fecha repetida.",
+            "registro": 1,
+            "columna": "2014/1/2"
+          }
+        ]
+      }
+    },
+    "duplicate_id": {
+      "status": 422,
+      "body": {
+        "errores": [
+          {
+            "codigo": "ID_DUPLICADO",
+            "mensaje": "Identificador repetido o vacío.",
+            "registro": 3,
+            "columna": "CONS_NO"
+          }
+        ]
+      }
+    },
+    "empty_id": {
+      "status": 422,
+      "body": {
+        "errores": [
+          {
+            "codigo": "ID_VACIO",
+            "mensaje": "Identificador repetido o vacío.",
+            "registro": 2,
+            "columna": "CONS_NO"
+          }
+        ]
+      }
+    },
+    "invalid_reading": {
+      "status": 422,
+      "body": {
+        "errores": [
+          {
+            "codigo": "LECTURA_INVALIDA",
+            "mensaje": "Se requiere un decimal finito.",
+            "registro": 2,
+            "columna": "2014/1/1"
+          }
+        ]
+      },
+      "fixture": "invalid_reading_inf.csv"
+    }
+  },
+  "flags": {
+    "absent": {
+      "status": 200,
+      "api": {
+        "k_solicitado": 2,
+        "k_aplicado": 2,
+        "recibidos": 4,
+        "validos": 3,
+        "avisos": [],
+        "excluidos": [
+          {
+            "suministro_id": "VACIA",
+            "codigo": "SIN_LECTURAS",
+            "registro": 5
+          }
+        ]
+      },
+      "rows": [
+        [
+          "Z001",
+          1,
+          0.8371357766061602
+        ],
+        [
+          "Z002",
+          2,
+          0.8347416975352367
+        ]
+      ]
+    },
+    "values": {
+      "status": 200,
+      "api": {
+        "k_solicitado": 2,
+        "k_aplicado": 2,
+        "recibidos": 4,
+        "validos": 3,
+        "avisos": [],
+        "excluidos": [
+          {
+            "suministro_id": "VACIA",
+            "codigo": "SIN_LECTURAS",
+            "registro": 5
+          }
+        ]
+      },
+      "rows": [
+        [
+          "Z001",
+          1,
+          0.8371357766061602
+        ],
+        [
+          "Z002",
+          2,
+          0.8347416975352367
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "title": "Smart Grid Guard AI | Detección de Hurto Eléctrico",
+  "success": {
+    "status": "Respuesta recibida · Modelo por API.",
+    "requested": "2",
+    "applied": "2",
+    "valid": "3",
+    "received": "4",
+    "rows": [
+      [
+        "1",
+        "Z001",
+        "0.837"
+      ],
+      [
+        "2",
+        "Z002",
+        "0.835"
+      ]
+    ],
+    "exclusions": "Excluido VACIA, registro 5: sin lecturas.",
+    "notices": "",
+    "exportDisabled": false,
+    "curveTitle": "Curva de consumo: Z001",
+    "curveInfo": "Fechas 2014-01-01 a 2016-10-31. Los huecos representan lecturas ausentes o días sin columna."
+  },
+  "export": {
+    "suggestedFilename": "priorizacion_api.csv",
+    "header": "CONS_NO,posicion,puntuacion,modelo_version,modelo_origen",
+    "rows": [
+      [
+        "Z001",
+        "1",
+        "0.8371357766061602",
+        "sha256:c2f816c894f8bd8592876100f094bb01a8e9d6fe2ab901c9dce5f8a5a973fed9",
+        "ElectroShield/etapa3/seleccion.joblib"
+      ],
+      [
+        "Z002",
+        "2",
+        "0.8347416975352367",
+        "sha256:c2f816c894f8bd8592876100f094bb01a8e9d6fe2ab901c9dce5f8a5a973fed9",
+        "ElectroShield/etapa3/seleccion.joblib"
+      ]
+    ]
+  },
+  "reduced": {
+    "status": "Respuesta recibida · Modelo por API.",
+    "requested": "5",
+    "applied": "2",
+    "rows": [
+      [
+        "1",
+        "R1",
+        "0.835"
+      ],
+      [
+        "2",
+        "R2",
+        "0.799"
+      ]
+    ],
+    "notices": "Aviso CUPO_REDUCIDO: cupo reducido de 5 a 2.",
+    "exclusions": "Excluido R0, registro 4: sin lecturas."
+  },
+  "zero": {
+    "status": "Ningún suministro con lecturas.",
+    "requested": "2",
+    "applied": "0",
+    "rows": [],
+    "notices": "Aviso CUPO_REDUCIDO: cupo reducido de 2 a 0.",
+    "exclusions": "Excluido Z, registro 2: sin lecturas.",
+    "exportDisabled": true,
+    "curveInfo": "Ningún suministro con lecturas.",
+    "curveDisplay": "none"
+  },
+  "offline": {
+    "status": "API inaccesible. Comprueba la conexión y vuelve a intentarlo.",
+    "summaryHidden": true,
+    "exportDisabled": true
+  },
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "Failed to load resource: net::ERR_FAILED"
+  ],
+  "checks": {
+    "successIdsPositions": true,
+    "successCounts": true,
+    "exportMatchesApi": true,
+    "reducedMatches": true,
+    "reducedNotice": true,
+    "zeroEmpty": true,
+    "offlineMessage": true,
+    "noConsoleErrors": false
+  }
+}

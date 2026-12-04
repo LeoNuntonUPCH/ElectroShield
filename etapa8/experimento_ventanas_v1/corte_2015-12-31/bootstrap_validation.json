@@ -1,0 +1,94 @@
+{
+  "metodo": "bootstrap pareado por suministro con reemplazo",
+  "unidad": "CONS_NO; misma muestra para las cuatro alternativas",
+  "replicas": 2000,
+  "semilla": 42,
+  "intervalos_95": {
+    "90d_lightgbm": {
+      "ap": {
+        "percentil_2_5": 0.15346484141202438,
+        "percentil_97_5": 0.25572682221556636
+      },
+      "precision_at_k": {
+        "percentil_2_5": 0.28975,
+        "percentil_97_5": 0.4802499999999986
+      },
+      "coverage_flag1_at_k": {
+        "percentil_2_5": 0.12441336405529954,
+        "percentil_97_5": 0.20661869478483896
+      }
+    },
+    "90d_rule": {
+      "ap": {
+        "percentil_2_5": 0.05290885542820943,
+        "percentil_97_5": 0.07157253422509884
+      },
+      "precision_at_k": {
+        "percentil_2_5": 0.0,
+        "percentil_97_5": 0.05
+      },
+      "coverage_flag1_at_k": {
+        "percentil_2_5": 0.0,
+        "percentil_97_5": 0.021937134502923936
+      }
+    },
+    "365d_lightgbm": {
+      "ap": {
+        "percentil_2_5": 0.17619104899703814,
+        "percentil_97_5": 0.28905454759952826
+      },
+      "precision_at_k": {
+        "percentil_2_5": 0.27,
+        "percentil_97_5": 0.5
+      },
+      "coverage_flag1_at_k": {
+        "percentil_2_5": 0.11913631446087271,
+        "percentil_97_5": 0.20773103707886317
+      }
+    },
+    "365d_rule": {
+      "ap": {
+        "percentil_2_5": 0.047969645946882356,
+        "percentil_97_5": 0.06522909811450282
+      },
+      "precision_at_k": {
+        "percentil_2_5": 0.0,
+        "percentil_97_5": 0.05
+      },
+      "coverage_flag1_at_k": {
+        "percentil_2_5": 0.0,
+        "percentil_97_5": 0.022523369233895543
+      }
+    }
+  },
+  "diferencias_pareadas_95": {
+    "90d_lightgbm_minus_rule": {
+      "ap": {
+        "percentil_2_5": 0.09314731031903054,
+        "percentil_97_5": 0.19332331680380022
+      },
+      "precision_at_k": {
+        "percentil_2_5": 0.26,
+        "percentil_97_5": 0.47
+      },
+      "coverage_flag1_at_k": {
+        "percentil_2_5": 0.1127417859035506,
+        "percentil_97_5": 0.19999999999999998
+      }
+    },
+    "365d_lightgbm_minus_rule": {
+      "ap": {
+        "percentil_2_5": 0.12219019281692532,
+        "percentil_97_5": 0.23106925143457482
+      },
+      "precision_at_k": {
+        "percentil_2_5": 0.24000000000000002,
+        "percentil_97_5": 0.47
+      },
+      "coverage_flag1_at_k": {
+        "percentil_2_5": 0.10698302469135802,
+        "percentil_97_5": 0.19836225174159483
+      }
+    }
+  }
+}
